@@ -17,11 +17,7 @@ export const playerProfile = {
     "Home Brewer",
   ],
   currentStatus: {
-    updatedAt: "6 November 2026",
-    currentlyDoing:
-      "Skripsi Game AI (Behaviour Tree & Blackboard NPC), Investasi di Growtopia, Eksplorasi semua jenis kopi",
-    currentlyLearning:
-      "Metode penelitian eksperimen Game AI & arsitektur pengambilan keputusan Companion NPC",
+    updatedAt: "10 Desember 2026",
     currentObsession: "Bermain Growtopia & ngulik semua metode seduh V60",
   },
   socials: {
@@ -32,19 +28,19 @@ export const playerProfile = {
   },
 };
 
-export const projectCategories = ["All", "Game AI & Dev", "Web & Systems"];
+export const projectCategories = ["All", "AI & Game Dev", "Web & Systems"];
 
 export const projectsData = [
   {
     id: 1,
     title: "Wave of Zombies",
-    category: "Game AI & Dev",
+    category: "AI & Game Dev",
     subtitle: "2D Top-Down Survival Shooter",
     description:
       "Game survival shooter 2D yang dibangun dari nol. Mengimplementasikan sistem wave spawner dinamis, pathfinding musuh, manajemen state senjata, dan optimasi performa objek.",
     image: "/assets/project-wave-of-zombies.png",
     tech: ["Python", "Pygame", "Game Loop", "AI Pathfinding"],
-    link: "https://github.com/th3Sisyphus/wave-of-zombies",
+    link: "https://github.com/th3Sisyphus/hz-grafga-projek",
   },
   {
     id: 2,
@@ -55,36 +51,78 @@ export const projectsData = [
       "Pengembangan aplikasi web modern dengan arsitektur database relasional yang terstruktur, antarmuka responsif, dan manajemen alur data backend yang rapi.",
     image: "/assets/project-kameka.jpg",
     tech: ["PHP", "Laravel", "JavaScript", "MariaDB", "Tailwind CSS"],
-    link: "https://github.com/th3Sisyphus/kameka",
+    link: "https://github.com/th3Sisyphus/katalog-kafe-laravel-6",
   },
   {
     id: 3,
-    title: "Context-Aware Companion NPC",
-    category: "Game AI & Dev",
-    subtitle: "Skripsi / Game AI Research",
+    title: "Celoteh",
+    category: "AI & Game Dev",
+    subtitle: "Aplikasi Pembelajaran Bahasa Indonesia (NLP)",
     description:
-      "Pengembangan Context-Aware Behaviour Tree berbasis Blackboard untuk pengambilan keputusan Companion NPC yang adaptif terhadap situasi pertarungan dan lingkungan pemain.",
-    // Tetap gunakan path aset yang ada agar tidak broken image
-    image: "/assets/research-indo-nlp.jpg",
-    tech: ["Game AI", "Behaviour Tree", "Blackboard System", "Python"],
-    link: "https://github.com/th3Sisyphus",
+      "Aplikasi pembelajaran bahasa Indonesia berbasis cerita rakyat untuk anak melalui cerita tanya jawab antara anak dan narator. Berisi 3 menu (cerita rakyat, flashcard hewan, flashcard buah) yang membuat latihan bahasa Indonesia terasa seperti bercakap dengan narator, bukan mengerjakan ujian.",
+    image: null,
+    tech: [
+      "Python",
+      "Streamlit",
+      "scikit-learn",
+      "NumPy",
+      "Piper",
+      "gTTS",
+      "edge-TTS",
+      "pyttsx3",
+      "SpeechRecognition",
+      "uv",
+      "Docker",
+    ],
+    link: "https://github.com/th3Sisyphus/uas-nlp",
+  },
+  {
+    id: 4,
+    title: "CBAM",
+    category: "Web & Systems",
+    subtitle: "Pemantau Emisi Tertanam Karbon (Magang V-TEKI)",
+    description:
+      "Aplikasi web untuk menghitung emisi tertanam spesifik (SEE) per ton produk dari 10 kategori dokumen operasional perusahaan (tagihan PLN, faktur BBM, rekap pupuk, manifest limbah, dan lainnya). Dokumen dibaca otomatis, diperiksa oleh perusahaan, lalu disetujui oleh admin peninjau sebelum periode dikunci dan laporan final diterbitkan.",
+    image: null,
+    tech: [
+      "Python 3.11+",
+      "FastAPI",
+      "SQLAlchemy 2",
+      "PyMySQL",
+      "MySQL 8",
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "CSS",
+      "Tesseract",
+      "openpyxl",
+      "pdfplumber",
+    ],
+    link: "https://github.com/Thomasw278/V-TEKI-Intern",
+  },
+  {
+    id: 5,
+    title: "CMS KnowledgeHub",
+    category: "Web & Systems",
+    subtitle: "Portal Informasi Internal (Manajemen Konten Web)",
+    description:
+      "Aplikasi portal informasi internal yang mengelola dan menyajikan berbagai konten sehari-hari pada sebuah instansi.",
+    image: null,
+    tech: ["Drupal", "MariaDB", "Docker"],
+    link: "https://github.com/th3Sisyphus/knowledgehub",
   },
 ];
 
 export const questsData = [
   {
-    id: "quest-1",
-    period: "Sekarang",
-    title: "Final Boss: Skripsi Game AI",
-    organization: "Universitas Kristen Duta Wacana (UKDW)",
+    id: "quest-intern",
+    period: "Magang · 6 Bulan",
+    title: "Software Developer Intern",
+    organization: "V-TEKI",
     description:
-      "Pengembangan Context-Aware Behaviour Tree Berbasis Blackboard untuk Pengambilan Keputusan Companion NPC. Meneliti bagaimana NPC pendamping membaca konteks pertarungan dan lingkungan sebelum memilih aksi.",
-    type: "Main Quest",
-    featured: true,
-    // Tetap gunakan path aset yang ada agar tidak broken image
-    image: "/assets/research-indo-nlp.jpg",
-    caption: "THESIS DOSSIER // COMPANION NPC",
-    tags: ["Behaviour Tree", "Blackboard", "Companion NPC", "Game AI"],
+      "Proyek magang selama 6 bulan membuat aplikasi web pemantau Emisi Tertanam Karbon (CBAM) untuk menghitung emisi tertanam spesifik (SEE) per ton produk dari dokumen operasional perusahaan hingga penerbitan laporan final.",
+    type: "Internship",
+    tags: ["CBAM", "FastAPI", "Next.js", "MySQL", "OCR"],
   },
   {
     id: "quest-2",
@@ -116,16 +154,6 @@ export const questsData = [
     type: "Guild History",
     tags: ["System Architecture", "Anti-Cheat Validation", "Data Flow Diagrams"],
   },
-  {
-    id: "quest-5",
-    period: "2025",
-    title: "Tournament Lead & Designer",
-    organization: "Open Challenge Badminton: King of The Court",
-    description:
-      "Mengarahkan materi pemasaran, komunikasi peserta, dan identitas visual turnamen terbuka: banner panggung, sertifikat, kampanye sosial, dan logistik pendaftaran.",
-    type: "Guild History",
-    tags: ["Media Production", "Tournament Operations", "Brand Identity"],
-  },
 ];
 
 export const fieldNoteCategories = [
@@ -136,16 +164,6 @@ export const fieldNoteCategories = [
 ];
 
 export const fieldNotesData = [
-  {
-    id: "note-1",
-    title: "Kenapa Behaviour Tree + Blackboard Cocok untuk Companion NPC",
-    date: "2026-11-06",
-    category: "Game AI & Tech",
-    status: "Evergreen",
-    summary:
-      "Catatan seputar arsitektur pengambilan keputusan NPC agar tidak terasa kaku seperti robot saat menemani player.",
-    content: `Dalam pengembangan game modern, Companion NPC sering kali terasa membebani pemain karena keputusan AI yang tidak peka konteks. Dengan memadukan Behaviour Tree dan Blackboard sebagai memori bersama (shared memory), NPC bisa membaca konteks lingkungan secara real-time sebelum mengeksekusi node aksi.`,
-  },
   {
     id: "note-2",
     title: "Catatan Seduh V60: Mencari Sweet Spot",
@@ -205,20 +223,13 @@ export const inventoryData = {
       category: "Relational DB",
       desc: "Sistem database tingkat lanjut dengan integritas data tinggi.",
     },
-    {
-      id: "tech-7",
-      name: "Behaviour Trees & Game AI",
-      tag: "Game AI",
-      category: "Decision Making",
-      desc: "Arsitektur pengambilan keputusan NPC berbasis Behaviour Tree dan Blackboard untuk skripsi.",
-    },
   ],
   personalGear: [
     {
       id: "gear-1",
       name: "Lenovo Ideapad Gaming 3 15 series",
       category: "Workstation",
-      desc: "Mesin utama untuk ngoding, simulasi Behaviour Tree, dan render.",
+      desc: "Mesin utama untuk ngoding, eksperimen AI, dan render.",
     },
     {
       id: "gear-2",
@@ -256,7 +267,7 @@ export const inventoryData = {
       id: "log-3",
       name: "Sesi Piano & Gitar",
       category: "Music",
-      desc: "Latihan lagu favorit di sela-sela pengerjaan skripsi.",
+      desc: "Latihan lagu favorit di sela-sela ngoding dan aktivitas harian.",
     },
   ],
 };

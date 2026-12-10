@@ -139,7 +139,7 @@ export default function GardenSection() {
             Field Notes
           </h2>
           <p className="mt-2 text-[#c8c4b9] font-mono text-sm max-w-xl">
-            Catatan skripsi Game AI, eksperimen seduhan kopi, dan pemikiran bebas. Klik kartu untuk membaca.
+            Catatan teknologi &amp; AI, eksperimen seduhan kopi, dan pemikiran bebas. Klik kartu untuk membaca.
           </p>
         </div>
 

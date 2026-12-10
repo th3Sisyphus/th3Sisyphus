@@ -93,21 +93,46 @@ export default function ProjectsSection({ currentBiome, onCycleBiome }) {
                   {/* Visual Preview Box */}
                   <div className={`lg:col-span-5 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
                     <div className="border-2 border-[#23232f] hover:border-[#f59e0b] bg-[#121218] p-2 relative group overflow-hidden transition-colors">
-                      <div className="overflow-hidden">
-                        <img
-                          src={project.image}
-                          alt={`${project.title} preview`}
-                          className="w-full h-auto aspect-video object-cover transition-transform duration-500 group-hover:scale-105 [image-rendering:pixelated]"
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-[#a39f94]">
-                        <span className="flex items-center gap-1 text-[#22c55e]">
-                          <Activity className="w-3 h-3" />
-                          IN-ENGINE SNAPSHOT
-                        </span>
-                        <span className="text-[#f59e0b]">3D PLANE SYNCED</span>
-                      </div>
+                      {project.image ? (
+                        <>
+                          <div className="overflow-hidden">
+                            <img
+                              src={project.image}
+                              alt={`${project.title} preview`}
+                              className="w-full h-auto aspect-video object-cover transition-transform duration-500 group-hover:scale-105 [image-rendering:pixelated]"
+                              loading="lazy"
+                            />
+                          </div>
+                          <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-[#a39f94]">
+                            <span className="flex items-center gap-1 text-[#22c55e]">
+                              <Activity className="w-3 h-3" />
+                              IN-ENGINE SNAPSHOT
+                            </span>
+                            <span className="text-[#f59e0b]">3D PLANE SYNCED</span>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="aspect-video bg-[#0a0a0c] border border-dashed border-[#23232f] flex flex-col items-center justify-center p-6 text-center">
+                            <span className="font-pixel text-[10px] text-[#f59e0b] uppercase tracking-widest border border-[#f59e0b]/40 bg-[#121218] px-2.5 py-1 mb-3">
+                              PREVIEW PENDING
+                            </span>
+                            <span className="font-comic text-2xl sm:text-3xl uppercase tracking-wide text-[#f4f1ea] leading-none">
+                              {project.title}
+                            </span>
+                            <span className="mt-1.5 font-mono text-xs text-[#a39f94]">
+                              {project.subtitle}
+                            </span>
+                          </div>
+                          <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-[#a39f94]">
+                            <span className="flex items-center gap-1 text-[#f59e0b]">
+                              <Activity className="w-3 h-3" />
+                              VISUAL PENDING
+                            </span>
+                            <span className="text-[#22c55e]">REPO READY</span>
+                          </div>
+                        </>
+                      )}
                     </div>
                   </div>
 

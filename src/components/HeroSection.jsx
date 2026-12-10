@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Pickaxe, Compass, Terminal, MapPin, ScrollText, Hammer, BookOpen, Flame } from 'lucide-react'
+import { Pickaxe, Compass, Terminal, MapPin, ScrollText, Flame } from 'lucide-react'
 import { playerProfile } from '../data/portfolioData'
 
 export default function HeroSection({ gemCount, onMineBlock, currentBiome, onCycleBiome }) {
@@ -14,8 +14,6 @@ export default function HeroSection({ gemCount, onMineBlock, currentBiome, onCyc
   }
 
   const questLog = [
-    { key: 'doing', label: 'DOING', icon: Hammer, color: '#e62429', text: currentStatus.currentlyDoing },
-    { key: 'learning', label: 'LEARNING', icon: BookOpen, color: '#00e5ff', text: currentStatus.currentlyLearning },
     { key: 'obsession', label: 'OBSESSION', icon: Flame, color: '#22c55e', text: currentStatus.currentObsession },
   ]
 
