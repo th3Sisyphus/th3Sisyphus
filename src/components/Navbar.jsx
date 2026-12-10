@@ -10,6 +10,7 @@ export default function Navbar({ gemCount = 1450, activeSection = 'hero' }) {
     { href: '#quests', label: 'Quests', id: 'quests' },
     { href: '#notes', label: 'Field Notes', id: 'notes' },
     { href: '#vault', label: 'Vault', id: 'vault' },
+    { href: '#tavern', label: 'Tavern', id: 'tavern' },
     { href: '#contact', label: 'Contact', id: 'contact', isCta: true },
   ]
 

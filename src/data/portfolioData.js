@@ -272,6 +272,21 @@ export const inventoryData = {
   ],
 };
 
+export const spotifyPlaylists = [
+  {
+    id: "4rigwvM1wwHTc5xeQqCScL",
+    code: "TAPE #01",
+    title: "Playlist 01",
+    url: "https://open.spotify.com/playlist/4rigwvM1wwHTc5xeQqCScL",
+  },
+  {
+    id: "6F1owFwNmbZRTEKdZQQk0u",
+    code: "TAPE #02",
+    title: "Playlist 02",
+    url: "https://open.spotify.com/playlist/6F1owFwNmbZRTEKdZQQk0u",
+  },
+];
+
 export const channelsData = [
   {
     id: "github",
@@ -310,5 +325,6 @@ export const portfolioData = {
   quests: questsData,
   notes: fieldNotesData,
   inventory: inventoryData,
+  playlists: spotifyPlaylists,
   channels: channelsData,
 };
