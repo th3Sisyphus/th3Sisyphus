@@ -11,6 +11,7 @@ export default function Navbar({ gemCount = 1450, activeSection = 'hero' }) {
     { href: '#notes', label: 'Field Notes', id: 'notes' },
     { href: '#vault', label: 'Vault', id: 'vault' },
     { href: '#tavern', label: 'Tavern', id: 'tavern' },
+    { href: '#anime', label: 'Anime', id: 'anime' },
     { href: '#contact', label: 'Contact', id: 'contact', isCta: true },
   ]
 
@@ -59,7 +60,7 @@ export default function Navbar({ gemCount = 1450, activeSection = 'hero' }) {
             <a
               key={link.id}
               href={link.href}
-              className={`px-3 xl:px-3.5 py-1.5 font-comic text-base xl:text-lg uppercase tracking-wider transition-all duration-150 ${
+              className={`px-2.5 xl:px-3.5 py-1.5 font-comic text-base xl:text-lg uppercase tracking-wider transition-all duration-150 ${
                 link.isCta
                   ? 'bg-[#e62429] hover:bg-[#ff3338] text-[#f4f1ea] border-2 border-[#f4f1ea] shadow-[3px_3px_0px_#f59e0b] hover:translate-x-0.5 hover:translate-y-0.5'
                   : activeSection === link.id

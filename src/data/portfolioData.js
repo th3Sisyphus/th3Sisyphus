@@ -287,6 +287,47 @@ export const spotifyPlaylists = [
   },
 ];
 
+export const animeData = {
+  quote: {
+    romaji: "Yōkoso, watashi no Soul Society",
+    japanese: "ようこそ私のソウルソサエティへ",
+    translation: "Welcome to my Soul Society",
+    character: "Sosuke Aizen",
+    anime: "Bleach",
+    image: "/assets/anime-quote-aizen.jpg",
+  },
+  tabs: [
+    { id: "favorites", label: "Favorit", railLabel: "MOST FAVORITE", stageTitle: "All-Time Favorites" },
+    { id: "completed", label: "Finished", railLabel: "FINISHED LOG", stageTitle: "Finished Archive" },
+    { id: "ongoing", label: "Ongoing", railLabel: "NOW WATCHING", stageTitle: "Currently Ongoing" },
+    { id: "characters", label: "Characters", railLabel: "FAV CHARACTER", stageTitle: "Favorite Character" },
+  ],
+  items: {
+    favorites: [
+      { id: "fav-naruto", title: "Naruto", tag: "Favorite", subtitle: "Action · Ninja", note: "Salah satu serial shonen favorit sepanjang masa.", image: null },
+      { id: "fav-bleach", title: "Bleach", tag: "Favorite", subtitle: "Action · Soul Society", note: "Gaya visual, arc Soul Society, dan karakter ikonik.", image: null },
+      { id: "fav-hxh", title: "Hunter x Hunter", tag: "Favorite", subtitle: "Adventure · Nen System", note: "Sistem kekuatan Nen dan alur cerita yang tajam.", image: null },
+    ],
+    completed: [
+      { id: "done-sakamoto", title: "Sakamoto Days", tag: "Finished", subtitle: "Action · Comedy", note: "Sudah selesai ditonton.", image: null },
+      { id: "done-bleach", title: "Bleach", tag: "Finished", subtitle: "Action · Supernatural", note: "Sudah selesai ditonton.", image: null },
+      { id: "done-naruto", title: "Naruto", tag: "Finished", subtitle: "Action · Ninja", note: "Sudah selesai ditonton.", image: null },
+      { id: "done-hxh", title: "Hunter x Hunter", tag: "Finished", subtitle: "Adventure · Fantasy", note: "Sudah selesai ditonton.", image: null },
+      { id: "done-mashle", title: "Mashle", tag: "Finished", subtitle: "Action · Comedy", note: "Sudah selesai ditonton.", image: null },
+      { id: "done-mha", title: "My Hero Academia", tag: "Finished", subtitle: "Action · Superhero", note: "Sudah selesai ditonton.", image: null },
+      { id: "done-jjk", title: "Jujutsu Kaisen", tag: "Finished", subtitle: "Action · Dark Fantasy", note: "Sudah selesai ditonton.", image: null },
+    ],
+    ongoing: [
+      { id: "on-7ds", title: "7 Deadly Sins", tag: "Ongoing", subtitle: "Action · Fantasy", note: "Sedang diikuti.", image: null },
+      { id: "on-sbr", title: "Steel Ball Run", tag: "Ongoing", subtitle: "JoJo Part 7 · Action", note: "Sedang diikuti.", image: null },
+      { id: "on-bc", title: "Black Clover", tag: "Ongoing", subtitle: "Action · Magic", note: "Sedang diikuti.", image: null },
+    ],
+    characters: [
+      { id: "char-hisoka", title: "Hisoka Morrow", tag: "Character", subtitle: "Hunter x Hunter", note: "Karakter favorit dari serial Hunter x Hunter.", image: null },
+    ],
+  },
+};
+
 export const channelsData = [
   {
     id: "github",
@@ -326,5 +367,6 @@ export const portfolioData = {
   notes: fieldNotesData,
   inventory: inventoryData,
   playlists: spotifyPlaylists,
+  anime: animeData,
   channels: channelsData,
 };

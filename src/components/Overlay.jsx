@@ -6,6 +6,7 @@ import ProjectsSection from './ProjectsSection'
 import QuestsSection from './QuestsSection'
 import GardenSection from './GardenSection'
 import TavernSection from './TavernSection'
+import AnimeSection from './AnimeSection'
 import ContactSection from './ContactSection'
 import Footer from './Footer'
 
@@ -14,7 +15,7 @@ export default function Overlay({ gemCount, onMineBlock, currentBiome, onCycleBi
 
   // Track active section for navigation
   useEffect(() => {
-    const sectionIds = ['hero', 'projects', 'quests', 'notes', 'vault', 'tavern', 'contact']
+    const sectionIds = ['hero', 'projects', 'quests', 'notes', 'vault', 'tavern', 'anime', 'contact']
     const elements = sectionIds.map((id) => document.getElementById(id)).filter(Boolean)
 
     const observer = new IntersectionObserver(
@@ -56,6 +57,8 @@ export default function Overlay({ gemCount, onMineBlock, currentBiome, onCycleBi
         <InventoryVault />
 
         <TavernSection />
+
+        <AnimeSection />
 
         <ContactSection />
       </main>
