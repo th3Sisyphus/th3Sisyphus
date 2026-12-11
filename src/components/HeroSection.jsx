@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Pickaxe, Compass, Terminal, MapPin, ScrollText, Flame } from 'lucide-react'
-import { playerProfile } from '../data/portfolioData'
+import { playerProfile, animeData } from '../data/portfolioData'
 
 export default function HeroSection({ gemCount, onMineBlock, currentBiome, onCycleBiome }) {
   const profile = playerProfile
@@ -143,8 +143,46 @@ export default function HeroSection({ gemCount, onMineBlock, currentBiome, onCyc
 
           </div>
 
-          {/* Right Column: World Diorama Mining Console */}
-          <div className="lg:col-span-5 space-y-4">
+          {/* Right Column: Opening Quote & World Diorama Mining Console */}
+          <div className="lg:col-span-5 space-y-5">
+
+            {/* Opening Quote Card */}
+            <div className="border-2 border-[#f4f1ea] bg-[#0a0a0c]/90 shadow-[6px_6px_0px_#e62429] overflow-hidden">
+              <div className="relative h-36 sm:h-40 bg-[#121218] border-b-2 border-[#f4f1ea] overflow-hidden">
+                <img
+                  src={animeData.quote.image}
+                  alt={`${animeData.quote.character} - ${animeData.quote.anime}`}
+                  className="w-full h-full object-cover object-[center_20%]"
+                />
+                <span className="absolute top-2.5 left-2.5 bg-[#0a0a0c]/90 text-[#f59e0b] font-pixel text-[10px] px-2 py-0.5 border border-[#f59e0b] uppercase">
+                  OPENING QUOTE // {animeData.quote.anime}
+                </span>
+              </div>
+
+              <div className="p-4">
+                <blockquote className="font-comic text-2xl sm:text-3xl text-[#f4f1ea] uppercase tracking-wide leading-none drop-shadow-[2px_2px_0px_#e62429]">
+                  “{animeData.quote.romaji}”
+                </blockquote>
+                <p className="mt-1.5 font-mono text-[11px] text-[#f59e0b]">
+                  {animeData.quote.japanese}
+                </p>
+                <p className="mt-1 font-mono text-xs text-[#c8c4b9] border-l-2 border-[#e62429] pl-2.5">
+                  "{animeData.quote.translation}"
+                </p>
+                <div className="mt-3 pt-2.5 border-t border-[#23232f] flex items-center justify-between gap-2">
+                  <span className="font-comic text-lg text-[#f4f1ea] uppercase tracking-wider">
+                    — {animeData.quote.character}
+                  </span>
+                  <a
+                    href="#anime"
+                    className="font-pixel text-[10px] text-[#00e5ff] hover:text-[#f59e0b] bg-[#121218] px-2 py-0.5 border border-[#23232f] hover:border-[#f59e0b] uppercase transition-colors"
+                  >
+                    {animeData.quote.anime} ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
             <div className="border-2 border-[#f4f1ea] bg-[#0a0a0c]/90 p-5 shadow-[6px_6px_0px_#f59e0b]">
               <div className="flex items-center justify-between pb-3 border-b border-[#23232f]">
                 <div className="flex items-center gap-2">

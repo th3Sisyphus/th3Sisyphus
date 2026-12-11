@@ -64,44 +64,6 @@ export default function AnimeSection() {
           </p>
         </div>
 
-        {/* Opening Quote Banner */}
-        <div className="mb-12 border-2 border-[#f4f1ea] bg-[#0a0a0c] shadow-[6px_6px_0px_#e62429] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-5 relative bg-[#121218] border-b-2 lg:border-b-0 lg:border-r-2 border-[#f4f1ea]">
-            <img
-              src={animeData.quote.image}
-              alt={`${animeData.quote.character} - ${animeData.quote.anime}`}
-              className="w-full h-56 sm:h-64 lg:h-full object-cover object-top"
-              loading="lazy"
-            />
-            <span className="absolute bottom-3 left-3 bg-[#0a0a0c]/90 text-[#f59e0b] font-pixel text-[10px] px-2.5 py-1 border border-[#f59e0b] uppercase">
-              {animeData.quote.anime} // OPENING PANEL
-            </span>
-          </div>
-
-          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-            <span className="font-pixel text-[11px] text-[#e62429] uppercase tracking-wider mb-3">
-              OPENING QUOTE // SOUL SOCIETY
-            </span>
-            <blockquote className="font-comic text-3xl sm:text-5xl text-[#f4f1ea] uppercase tracking-wide leading-[1.02] drop-shadow-[2px_2px_0px_#e62429]">
-              “{animeData.quote.romaji}”
-            </blockquote>
-            <p className="font-mono text-xs sm:text-sm text-[#f59e0b] mt-2">
-              {animeData.quote.japanese}
-            </p>
-            <p className="font-mono text-sm text-[#c8c4b9] mt-3 border-l-2 border-[#e62429] pl-3">
-              "{animeData.quote.translation}"
-            </p>
-            <div className="mt-5 pt-4 border-t border-[#23232f] flex flex-wrap items-center justify-between gap-2">
-              <span className="font-comic text-2xl text-[#f4f1ea] uppercase tracking-wider">
-                — {animeData.quote.character}
-              </span>
-              <span className="bg-[#121218] text-[#00e5ff] font-pixel text-[10px] px-2.5 py-1 border border-[#23232f] uppercase">
-                {animeData.quote.anime}
-              </span>
-            </div>
-          </div>
-        </div>
-
         {/* Category Filter Tabs */}
         <div className="mb-8">
           <TabBar
