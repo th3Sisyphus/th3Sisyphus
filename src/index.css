@@ -4,10 +4,13 @@
 
 @layer base {
   :root {
-    --obsidian: #0a0a0c;
-    --paper: #f4f1ea;
-    --crimson: #e62429;
-    --gold: #f59e0b;
+    --parchment-bg: #f5eedd;
+    --parchment-map: #dfd1b5;
+    --wood-dark: #23170f;
+    --wood-mid: #3d291a;
+    --wood-trim: #8c6a43;
+    --ink-dark: #2b1c11;
+    --gold: #f2a822;
   }
 
   * {
@@ -17,47 +20,193 @@
   }
 
   html {
-    background-color: #0a0a0c;
-    color: #f4f1ea;
-    scroll-behavior: auto; /* Handled smoothly by Lenis */
+    background-color: #dfd1b5;
+    color: #2b1c11;
+    scroll-behavior: auto;
   }
 
   body {
-    background-color: #0a0a0c;
-    color: #f4f1ea;
-    font-family: 'Manrope', sans-serif;
+    background-color: #dfd1b5;
+    color: #2b1c11;
+    font-family: 'Manrope', system-ui, sans-serif;
     overflow-x: hidden;
     min-height: 100vh;
   }
 
-  /* Hide default cursor on desktop when custom pickaxe cursor is active */
+  /* Keep custom pickaxe cursor on fine pointers */
   @media (pointer: fine) {
     html, body, a, button, input, textarea {
       cursor: none !important;
     }
   }
 
-  /* Custom high-contrast scrollbar */
+  /* Warm wooden themed scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #0a0a0c;
-    border-left: 1px solid #23232f;
+    background: #2b1c11;
+    border-left: 1px solid #5d422b;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #e62429;
-    border: 1px solid #f4f1ea;
+    background: linear-gradient(180deg, #f7c948 0%, #c47710 100%);
+    border: 2px solid #2b1c11;
+    border-radius: 5px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #f59e0b;
+    background: #ffe26a;
   }
 }
 
-/* Reduced motion preference */
+@layer components {
+  /* Full-page aged fantasy map background */
+  .kr-map-canvas {
+    background-color: #dfd1b5;
+    background-image:
+      linear-gradient(90deg, rgba(84, 58, 30, 0.16) 0%, rgba(84, 58, 30, 0) 14%, rgba(84, 58, 30, 0) 86%, rgba(84, 58, 30, 0.16) 100%),
+      url('/assets/kr/map-bg.svg');
+    background-repeat: no-repeat, repeat-y;
+    background-position: top center, top center;
+    background-size: 100% 100%, 1440px auto;
+  }
+
+  /* Central parchment scroll column with subtle aged inner edges */
+  .kr-parchment-column {
+    background: linear-gradient(
+      90deg,
+      #e8d9be 0%,
+      #f6efe0 4%,
+      #f6efe0 96%,
+      #e8d9be 100%
+    );
+    box-shadow:
+      0 18px 42px rgba(46, 29, 14, 0.34),
+      inset 0 0 0 1px rgba(173, 148, 112, 0.65);
+  }
+
+  /* Hand-drawn torn vertical parchment strips on left & right edges */
+  .kr-torn-edge-left,
+  .kr-torn-edge-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    pointer-events: none;
+    background-repeat: repeat-y;
+    background-size: 14px 160px;
+  }
+
+  .kr-torn-edge-left {
+    left: -12px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='160' viewBox='0 0 14 160'%3E%3Cpath d='M14 0 L7 12 L11 28 L4 44 L9 64 L3 84 L10 104 L5 124 L11 142 L6 160 L14 160 Z' fill='%23e8d9be' stroke='%23b59f7e' stroke-width='1.5'/%3E%3C/svg%3E");
+  }
+
+  .kr-torn-edge-right {
+    right: -12px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='160' viewBox='0 0 14 160'%3E%3Cpath d='M0 0 L7 14 L3 30 L10 48 L5 68 L11 88 L4 108 L9 128 L3 144 L8 160 L0 160 Z' fill='%23e8d9be' stroke='%23b59f7e' stroke-width='1.5'/%3E%3C/svg%3E");
+  }
+
+  /* Hand-drawn parchment horizontal section divider */
+  .kr-divider {
+    height: 14px;
+    width: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='14' viewBox='0 0 720 14' preserveAspectRatio='none'%3E%3Cpath d='M4 7 Q180 4 360 8 T716 7' fill='none' stroke='%23b59f7e' stroke-width='2.5' stroke-dasharray='14 7' stroke-linecap='round' opacity='0.72'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  /* Heavy beveled wooden/iron frame */
+  .kr-wood-frame {
+    background: linear-gradient(180deg, #5d422b 0%, #3b2618 52%, #24160d 100%);
+    border: 3px solid #1a0f08;
+    box-shadow:
+      0 12px 26px rgba(24, 14, 7, 0.45),
+      inset 0 2px 0 rgba(255, 224, 160, 0.25),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  /* Game UI beveled buttons */
+  .kr-btn-gold {
+    background: linear-gradient(180deg, #ffe26a 0%, #f2a822 65%, #d68511 100%);
+    color: #2b1608;
+    border: 2.5px solid #24150a;
+    box-shadow:
+      0 3px 0 #24150a,
+      inset 0 2px 0 rgba(255, 255, 255, 0.5);
+    transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+  }
+
+  .kr-btn-gold:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .kr-btn-gold:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #24150a;
+  }
+
+  .kr-btn-stone {
+    background: linear-gradient(180deg, #75695d 0%, #52483f 65%, #3d352d 100%);
+    color: #f6efe0;
+    border: 2.5px solid #241a12;
+    box-shadow:
+      0 3px 0 #241a12,
+      inset 0 2px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+  }
+
+  .kr-btn-stone:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+
+  .kr-btn-stone:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #241a12;
+  }
+
+  .kr-btn-dark {
+    background: linear-gradient(180deg, #332c26 0%, #171411 100%);
+    color: #ffe066;
+    border: 2.5px solid #8c6a43;
+    box-shadow:
+      0 4px 0 #140d08,
+      inset 0 1px 0 rgba(255, 232, 168, 0.28);
+    transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+  }
+
+  .kr-btn-dark:hover {
+    border-color: #ffe26a;
+    transform: translateY(-1px);
+  }
+
+  .kr-btn-dark:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #140d08;
+  }
+
+  .kr-heading {
+    font-family: 'Luckiest Guy', Impact, sans-serif;
+    letter-spacing: 0.04em;
+    color: #2b1c11;
+    text-shadow: 0 1px 0 rgba(255, 250, 238, 0.85);
+  }
+
+  .kr-crest-text {
+    font-family: 'Luckiest Guy', Impact, sans-serif;
+    letter-spacing: 0.06em;
+    text-shadow:
+      0 3px 0 #261508,
+      2px 0 0 #261508,
+      -2px 0 0 #261508,
+      0 -2px 0 #261508;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" width="240" height="260">
+  <defs>
+    <radialGradient id="brewGlow" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#8CFF52" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#2FA624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B5FF66"/>
+      <stop offset="50%" stop-color="#4AD435"/>
+      <stop offset="100%" stop-color="#1E7D1B"/>
+    </linearGradient>
+    <linearGradient id="brassCollar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFE073"/>
+      <stop offset="50%" stop-color="#D48B22"/>
+      <stop offset="100%" stop-color="#8C5110"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Magic Glow Halo -->
+  <circle cx="118" cy="164" r="98" fill="url(#brewGlow)"/>
+
+  <!-- Swirling Aroma / Magic Steam -->
+  <path d="M98 76 C84 52 114 38 102 18" fill="none" stroke="#9EFF6E" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <path d="M134 72 C148 48 122 36 138 14" fill="none" stroke="#FFE066" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Enchanted V60 Alchemist Server Flask -->
+  <g stroke="#182E14" stroke-width="5" stroke-linejoin="round">
+    <!-- V60 Cone Dripper on Top -->
+    <polygon points="74,62 162,62 136,108 100,108" fill="#E8DFCE"/>
+    <line x1="94" y1="74" x2="142" y2="74" stroke="#B59E7A" stroke-width="3"/>
+    <!-- Brass Collar Ring -->
+    <rect x="92" y="102" width="52" height="16" rx="5" fill="url(#brassCollar)"/>
+    <!-- Flask Handle -->
+    <path d="M150 132 C188 132 192 188 158 196" fill="none" stroke="#3E2B1C" stroke-width="11" stroke-linecap="round"/>
+    <path d="M150 132 C188 132 192 188 158 196" fill="none" stroke="#8C6239" stroke-width="5" stroke-linecap="round"/>
+    <!-- Glass Bulb Base -->
+    <path d="M98 118 L138 118 L174 196 C182 218 164 236 138 236 L98 236 C72 236 54 218 62 196 Z" fill="#DDF5E1"/>
+    <!-- Glowing Magic Brew Liquid -->
+    <path d="M78 164 Q118 152 158 164 L172 196 C180 218 162 234 138 234 L98 234 C74 234 56 218 64 196 Z" fill="url(#liquidGrad)"/>
+    <!-- Specular Glass Highlight -->
+    <path d="M84 148 L72 196" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Magic Bubbles -->
+  <circle cx="104" cy="204" r="7" fill="#E6FFBD" stroke="#182E14" stroke-width="2.5"/>
+  <circle cx="136" cy="190" r="9" fill="#E6FFBD" stroke="#182E14" stroke-width="2.5"/>
+  <circle cx="122" cy="172" r="5" fill="#FFFFFF"/>
+</svg>

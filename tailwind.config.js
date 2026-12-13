@@ -7,46 +7,52 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: {
-          DEFAULT: "#0a0a0c",
-          card: "#121218",
-          border: "#23232f",
-          muted: "#181822",
+        parchment: {
+          DEFAULT: "#f5eedd",
+          edge: "#e9dbc1",
+          card: "#ece2cd",
+          map: "#dfd1b5",
+          border: "#b59f7e",
         },
-        paper: {
-          DEFAULT: "#f4f1ea",
-          muted: "#c8c4b9",
-          dark: "#a39f94",
+        wood: {
+          light: "#5d422b",
+          DEFAULT: "#3d291a",
+          dark: "#23170f",
+          trim: "#8c6a43",
         },
-        crimson: {
-          DEFAULT: "#e62429",
-          hover: "#ff3338",
-          dark: "#b81418",
+        ink: {
+          DEFAULT: "#2b1c11",
+          muted: "#574434",
+          soft: "#7d6852",
         },
         gold: {
-          DEFAULT: "#f59e0b",
-          light: "#fbbf24",
-          dark: "#b45309",
+          light: "#ffe26a",
+          DEFAULT: "#f2a822",
+          dark: "#c47710",
         },
-        neon: {
-          cyan: "#00e5ff",
-          green: "#22c55e",
-          purple: "#a855f7",
-        }
+        crimson: {
+          light: "#f05a4f",
+          DEFAULT: "#d92b27",
+          dark: "#961816",
+        },
+        emeraldseal: {
+          light: "#62b846",
+          DEFAULT: "#3a7d26",
+          dark: "#1f4a13",
+        },
       },
       fontFamily: {
-        sans: ["Manrope", "sans-serif"],
-        pixel: ["Silkscreen", "monospace"],
-        comic: ["'Bebas Neue'", "Impact", "sans-serif"],
-        mono: ["'Fira Code'", "monospace"],
+        sans: ["Manrope", "system-ui", "sans-serif"],
+        display: ["'Luckiest Guy'", "'GROBOLD'", "Impact", "sans-serif"],
+        comic: ["'Luckiest Guy'", "'GROBOLD'", "Impact", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"],
       },
       boxShadow: {
-        'comic': '5px 5px 0px #e62429',
-        'comic-paper': '5px 5px 0px #f4f1ea',
-        'comic-gold': '5px 5px 0px #f59e0b',
-        'comic-sm': '3px 3px 0px #e62429',
-        'comic-lg': '8px 8px 0px #e62429',
-      }
+        'kr-scroll': '0 14px 36px rgba(45, 29, 14, 0.34)',
+        'kr-wood': '0 12px 28px rgba(24, 14, 7, 0.45)',
+        'kr-btn': '0 4px 0 #1e1209, 0 6px 12px rgba(0, 0, 0, 0.28)',
+        'kr-card': '0 4px 0 #b59f7e',
+      },
     },
   },
   plugins: [],

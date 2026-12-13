@@ -1,250 +1,165 @@
 import React, { useState } from 'react'
-import { Pickaxe, Compass, Terminal, MapPin, ScrollText, Flame } from 'lucide-react'
-import { playerProfile, animeData } from '../data/portfolioData'
+import { Github, Linkedin, Instagram, Mail, Play, Pickaxe, Sparkles } from 'lucide-react'
+import { playerProfile } from '../data/portfolioData'
 
-export default function HeroSection({ gemCount, onMineBlock, currentBiome, onCycleBiome }) {
-  const profile = playerProfile
-  const { currentStatus } = profile
-  const [mineFeedback, setMineFeedback] = useState(false)
+export default function HeroSection({ gemCount, onMineBlock }) {
+  const [mineBurst, setMineBurst] = useState(false)
+  const { name, handle, title, role, location, currentStatus, socials } = playerProfile
 
-  const handleMineClick = () => {
-    setMineFeedback(true)
-    onMineBlock()
-    setTimeout(() => setMineFeedback(false), 300)
+  const handleHeroPlay = () => {
+    setMineBurst(true)
+    onMineBlock?.()
+    setTimeout(() => setMineBurst(false), 320)
+    const target = document.getElementById('projects')
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
-  const questLog = [
-    { key: 'obsession', label: 'OBSESSION', icon: Flame, color: '#22c55e', text: currentStatus.currentObsession },
+  const sideTabs = [
+    {
+      id: 'github',
+      label: 'GITHUB',
+      href: socials.github,
+      icon: Github,
+      bg: 'from-[#4aa3df] to-[#236b9c]',
+    },
+    {
+      id: 'linkedin',
+      label: 'LINKEDIN',
+      href: socials.linkedin,
+      icon: Linkedin,
+      bg: 'from-[#5072c0] to-[#2a447c]',
+    },
+    {
+      id: 'instagram',
+      label: 'INSTA',
+      href: socials.instagram,
+      icon: Instagram,
+      bg: 'from-[#f7ba3e] to-[#c77912]',
+    },
+    {
+      id: 'email',
+      label: 'EMAIL',
+      href: `mailto:${socials.email}`,
+      icon: Mail,
+      bg: 'from-[#e54d42] to-[#9c2119]',
+    },
   ]
 
   return (
-    <section id="hero" className="relative min-h-screen pt-28 pb-20 flex flex-col justify-center">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start lg:items-center">
-
-          {/* Left Column: Narrative Comic Box, Active Quest Log & Persona Specs */}
-          <div className="lg:col-span-7 space-y-6">
-
-            {/* Handle & Title Header */}
-            <div className="flex flex-wrap items-center gap-3 font-pixel text-xs">
-              <span className="bg-[#e62429] text-[#f4f1ea] px-3 py-1 border border-[#f4f1ea] shadow-[3px_3px_0px_#f59e0b]">
-                @{profile.handle}
-              </span>
-              <span className="bg-[#121218] text-[#f59e0b] px-3 py-1 border border-[#23232f]">
-                {profile.title}
-              </span>
-              <span className="text-[#a39f94] tracking-widest hidden sm:inline">
-                [CLASS: GAME AI × FULL-STACK]
-              </span>
-            </div>
-
-            {/* Main Hero Comic Box */}
-            <div className="border-2 border-[#f4f1ea] bg-[#0a0a0c]/90 p-6 sm:p-8 shadow-[6px_6px_0px_#e62429] relative group">
-              <div className="absolute -top-3 -right-3 bg-[#f59e0b] text-[#0a0a0c] font-pixel text-[10px] px-2 py-0.5 border border-[#0a0a0c] font-bold">
-                PLAYER PROFILE
-              </div>
-
-              <h1 className="font-comic text-5xl sm:text-6xl lg:text-7xl text-[#f4f1ea] tracking-tight uppercase leading-[0.95] drop-shadow-[2px_2px_0px_#e62429]">
-                {profile.name}
-              </h1>
-
-              <p className="mt-3 font-mono text-sm sm:text-base text-[#f59e0b] font-semibold flex items-start gap-2">
-                <span className="inline-block w-2 h-2 mt-2 shrink-0 bg-[#f59e0b]"></span>
-                {profile.role}
-              </p>
-
-              <p className="mt-4 text-[#c8c4b9] text-sm sm:text-base leading-relaxed border-l-2 border-[#e62429] pl-4">
-                {profile.bioShort}
-              </p>
-
-              {/* Action Buttons */}
-              <div className="mt-6 flex flex-wrap gap-4 pt-2">
-                <a
-                  href="#projects"
-                  className="px-6 py-3 bg-[#e62429] hover:bg-[#ff3338] text-[#f4f1ea] font-comic text-xl uppercase tracking-wider border-2 border-[#f4f1ea] shadow-[4px_4px_0px_#f59e0b] active:translate-x-0.5 active:translate-y-0.5 transition-all inline-flex items-center gap-2"
-                >
-                  <Compass className="w-5 h-5" />
-                  Inspect Artifacts
-                </a>
-                <a
-                  href="#vault"
-                  className="px-6 py-3 bg-[#121218] hover:bg-[#181822] text-[#f4f1ea] font-comic text-xl uppercase tracking-wider border-2 border-[#23232f] hover:border-[#f59e0b] active:translate-x-0.5 active:translate-y-0.5 transition-all inline-flex items-center gap-2"
-                >
-                  <Terminal className="w-5 h-5 text-[#f59e0b]" />
-                  Open Vault
-                </a>
-                <a
-                  href="#notes"
-                  className="px-6 py-3 bg-[#121218] hover:bg-[#181822] text-[#f4f1ea] font-comic text-xl uppercase tracking-wider border-2 border-[#23232f] hover:border-[#f59e0b] active:translate-x-0.5 active:translate-y-0.5 transition-all inline-flex items-center gap-2"
-                >
-                  <ScrollText className="w-5 h-5 text-[#f59e0b]" />
-                  Field Notes
-                </a>
-              </div>
-            </div>
-
-            {/* Active Quest Log (Now) */}
-            <div
-              className="border-4 border-[#0a0a0c] bg-[#f59e0b] shadow-[6px_6px_0px_#f4f1ea] relative"
-              aria-label="Active quest log"
-            >
-              <div className="flex items-center justify-between gap-3 px-4 py-2 bg-[#0a0a0c] border-b-4 border-[#0a0a0c]">
-                <span className="font-pixel text-xs text-[#f59e0b] tracking-wider flex items-center gap-2">
-                  <span className="w-2 h-2 bg-[#f59e0b] animate-pulse"></span>
-                  ACTIVE QUEST LOG // NOW
-                </span>
-                <span className="font-pixel text-[10px] text-[#a39f94]">
-                  UPDATED: {currentStatus.updatedAt}
-                </span>
-              </div>
-
-              <dl className="divide-y-2 divide-[#0a0a0c]">
-                {questLog.map(({ key, label, icon: Icon, color, text }) => (
-                  <div key={key} className="grid grid-cols-1 sm:grid-cols-[132px_1fr] gap-1 sm:gap-4 px-4 py-3 items-start">
-                    <dt className="font-pixel text-[11px] text-[#0a0a0c] font-bold flex items-center gap-2">
-                      <span
-                        className="w-5 h-5 flex items-center justify-center border-2 border-[#0a0a0c]"
-                        style={{ backgroundColor: color }}
-                      >
-                        <Icon className="w-3 h-3 text-[#f4f1ea]" />
-                      </span>
-                      {label}
-                    </dt>
-                    <dd className="font-mono text-xs sm:text-[13px] text-[#0a0a0c] font-semibold leading-snug">
-                      {text}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            {/* Persona Attributes Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
-              <div className="bg-[#121218]/90 p-3 border border-[#23232f]">
-                <span className="text-[#e62429] font-bold text-[11px] font-pixel flex items-center gap-1.5">
-                  <MapPin className="w-3 h-3" /> BASE CAMP
-                </span>
-                <span className="text-[#c8c4b9] mt-1 block leading-tight">{profile.location}</span>
-              </div>
-              <div className="sm:col-span-2 bg-[#121218]/90 p-3 border border-[#23232f]">
-                <span className="text-[#f59e0b] font-bold block text-[11px] font-pixel">SUB-CLASSES</span>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {profile.hobbies.map((hobby) => (
-                    <span
-                      key={hobby}
-                      className="bg-[#0a0a0c] text-[#f4f1ea] px-2 py-0.5 border border-[#23232f]"
-                    >
-                      {hobby}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
+    <section id="hero" className="relative pt-20 sm:pt-24 pb-8 px-4 sm:px-8">
+      {/* Ornate Crest Emblem overlapping top of Hero Wooden Frame */}
+      <div className="relative z-20 flex flex-col items-center -mb-7 sm:-mb-9 select-none">
+        <div className="relative flex flex-col items-center">
+          {/* Shield & Curved Gold Ribbon */}
+          <div className="relative px-8 sm:px-12 py-2.5 sm:py-3 rounded-xl bg-gradient-to-b from-[#ffe26a] via-[#f2a822] to-[#c47710] border-[4px] border-[#24150a] shadow-[0_6px_0_#24150a,0_12px_20px_rgba(24,14,7,0.4)]">
+            <span className="kr-crest-text text-3xl sm:text-5xl text-[#fff8dc] leading-none block text-center">
+              {title.toUpperCase()}
+            </span>
           </div>
-
-          {/* Right Column: Opening Quote & World Diorama Mining Console */}
-          <div className="lg:col-span-5 space-y-5">
-
-            {/* Opening Quote Card */}
-            <div className="border-2 border-[#f4f1ea] bg-[#0a0a0c]/90 shadow-[6px_6px_0px_#e62429] overflow-hidden">
-              <div className="relative h-36 sm:h-40 bg-[#121218] border-b-2 border-[#f4f1ea] overflow-hidden">
-                <img
-                  src={animeData.quote.image}
-                  alt={`${animeData.quote.character} - ${animeData.quote.anime}`}
-                  className="w-full h-full object-cover object-[center_20%]"
-                />
-                <span className="absolute top-2.5 left-2.5 bg-[#0a0a0c]/90 text-[#f59e0b] font-pixel text-[10px] px-2 py-0.5 border border-[#f59e0b] uppercase">
-                  OPENING QUOTE // {animeData.quote.anime}
-                </span>
-              </div>
-
-              <div className="p-4">
-                <blockquote className="font-comic text-2xl sm:text-3xl text-[#f4f1ea] uppercase tracking-wide leading-none drop-shadow-[2px_2px_0px_#e62429]">
-                  “{animeData.quote.romaji}”
-                </blockquote>
-                <p className="mt-1.5 font-mono text-[11px] text-[#f59e0b]">
-                  {animeData.quote.japanese}
-                </p>
-                <p className="mt-1 font-mono text-xs text-[#c8c4b9] border-l-2 border-[#e62429] pl-2.5">
-                  "{animeData.quote.translation}"
-                </p>
-                <div className="mt-3 pt-2.5 border-t border-[#23232f] flex items-center justify-between gap-2">
-                  <span className="font-comic text-lg text-[#f4f1ea] uppercase tracking-wider">
-                    — {animeData.quote.character}
-                  </span>
-                  <a
-                    href="#anime"
-                    className="font-pixel text-[10px] text-[#00e5ff] hover:text-[#f59e0b] bg-[#121218] px-2 py-0.5 border border-[#23232f] hover:border-[#f59e0b] uppercase transition-colors"
-                  >
-                    {animeData.quote.anime} ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="border-2 border-[#f4f1ea] bg-[#0a0a0c]/90 p-5 shadow-[6px_6px_0px_#f59e0b]">
-              <div className="flex items-center justify-between pb-3 border-b border-[#23232f]">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 bg-[#e62429]"></span>
-                  <span className="font-pixel text-xs text-[#f4f1ea] tracking-wider">
-                    EXCAVATION SHAFT · ISLE #01
-                  </span>
-                </div>
-                <div className="text-right">
-                  <span className="font-pixel text-xs text-[#f59e0b]">DEPTH: 0.0m</span>
-                </div>
-              </div>
-
-              {/* Interactive Diorama Control Panel */}
-              <div className="mt-4 p-4 bg-[#121218] border border-[#23232f] space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#a39f94]">MINED RESOURCE VAULT:</span>
-                  <div className="flex items-center gap-2 bg-[#0a0a0c] px-3 py-1 border border-[#f59e0b]">
-                    <span className="font-pixel text-xs text-[#f59e0b] font-bold">
-                      {gemCount.toLocaleString()} GEMS
-                    </span>
-                  </div>
-                </div>
-
-                <p className="font-mono text-xs text-[#c8c4b9] leading-relaxed">
-                  Hover or click the floating island plane in WebGL space, or strike the mining block below to extract rare voxel ores and fuel the descent.
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={handleMineClick}
-                    className={`flex-1 py-3 px-4 bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0a0a0c] font-comic text-xl uppercase tracking-wider font-bold border-2 border-[#0a0a0c] shadow-[3px_3px_0px_#e62429] active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 ${
-                      mineFeedback ? 'scale-95 bg-[#e62429] text-[#f4f1ea]' : ''
-                    }`}
-                  >
-                    <Pickaxe className="w-5 h-5" />
-                    Mine Block (+10)
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={onCycleBiome}
-                    className="py-3 px-4 bg-[#0a0a0c] hover:bg-[#181822] text-[#f4f1ea] font-mono text-xs border border-[#23232f] hover:border-[#f59e0b] transition-all"
-                  >
-                    Biome: <span className="text-[#f59e0b] font-bold uppercase">{currentBiome}</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Real-time 3D Viewport Indicator */}
-              <div className="mt-4 p-3 bg-[#0a0a0c] border border-[#23232f] flex items-center justify-between text-[11px] font-mono text-[#a39f94]">
-                <span className="flex items-center gap-1.5 text-[#22c55e]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-ping"></span>
-                  CAMERA: 3D HERO PLANE
-                </span>
-                <span className="text-[#f59e0b] font-pixel text-[10px]">SCROLL TO DESCEND ↓</span>
-              </div>
-            </div>
+          {/* Sub-Ribbon Handle */}
+          <div className="-mt-2.5 px-5 py-1 rounded-md bg-gradient-to-b from-[#62b846] to-[#347022] border-[3px] border-[#1e1208] shadow-[0_3px_0_#1e1208]">
+            <span className="font-display text-xs sm:text-sm tracking-[0.18em] text-[#f4fbe6] drop-shadow-[0_1.5px_0_#183610] block">
+              @{handle.toUpperCase()}
+            </span>
           </div>
-
         </div>
+      </div>
+
+      {/* Main Wooden Showcase Frame + Attached Right Vertical Social Wood Dock */}
+      <div className="relative z-10 max-w-[760px] mx-auto flex flex-col sm:flex-row items-stretch justify-center">
+        {/* Heavy Beveled Wood Frame */}
+        <div className="kr-wood-frame relative flex-1 rounded-xl sm:rounded-r-none p-3 sm:p-4">
+          {/* 4 Corner Brass Rivets */}
+          <span className="hidden sm:block absolute top-1.5 left-1.5 w-2.5 h-2.5 rounded-full bg-[#cfa366] border border-[#24150a]" />
+          <span className="hidden sm:block absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#cfa366] border border-[#24150a]" />
+          <span className="hidden sm:block absolute bottom-1.5 left-1.5 w-2.5 h-2.5 rounded-full bg-[#cfa366] border border-[#24150a]" />
+          <span className="hidden sm:block absolute bottom-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#cfa366] border border-[#24150a]" />
+
+          {/* Inner Showcase Screen */}
+          <div className="relative rounded-md overflow-hidden border-2 border-[#8c6a43] bg-[#1a2c38] aspect-[16/10] sm:aspect-[16/9.4] flex flex-col justify-between group">
+            {/* Hero Island Artwork */}
+            <img
+              src="/assets/hero-island.jpg"
+              alt="Floating Island Excavation Scene"
+              className="absolute inset-0 w-full h-full object-cover object-center brightness-[0.72] group-hover:scale-[1.03] transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#160f0a]/95 via-[#1a140f]/35 to-[#162733]/55" />
+
+            {/* Top HUD Pills inside showcase */}
+            <div className="relative z-10 flex items-center justify-between gap-2 p-3 sm:p-4">
+              <span className="px-2.5 py-1 rounded bg-[#18110c]/85 border border-[#f2a822] text-[#ffe26a] font-mono text-[10px] sm:text-[11px] font-bold tracking-wider">
+                GAME AI // NPC
+              </span>
+              <span className="px-2.5 py-1 rounded bg-[#18110c]/85 border border-[#6ee7f5] text-[#8cf2ff] font-mono text-[10px] sm:text-[11px] font-bold tracking-wider">
+                FULL-STACK WEB
+              </span>
+            </div>
+
+            {/* Center Play / Start Quest Button */}
+            <div className="relative z-10 flex flex-col items-center justify-center px-4 text-center">
+              <button
+                type="button"
+                onClick={handleHeroPlay}
+                aria-label="Explore projects and mine gems"
+                className={`w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-full bg-gradient-to-b from-[#ffe880] via-[#f2a822] to-[#c97810] border-[4px] border-[#24150a] shadow-[0_6px_16px_rgba(0,0,0,0.55),inset_0_2px_0_rgba(255,255,255,0.65)] flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 ${
+                  mineBurst ? 'scale-110 ring-4 ring-[#ffe26a]/70' : ''
+                }`}
+              >
+                <Play className="w-7 h-7 sm:w-8 sm:h-8 text-[#24150a] fill-[#24150a] ml-1" />
+              </button>
+
+              <h1 className="mt-3 sm:mt-4 kr-crest-text text-xl sm:text-3xl text-[#fff8e7] leading-tight">
+                {name}
+              </h1>
+              <p className="mt-1 text-xs sm:text-sm font-semibold text-[#ffe4a1] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                {role} <span className="hidden sm:inline">· {location}</span>
+              </p>
+            </div>
+
+            {/* Bottom Video-Style Scrubber Bar */}
+            <div className="relative z-10 bg-[#140d09]/92 border-t border-[#6e5338]/70 px-3 sm:px-4 py-2 flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px]">
+              <span className="text-[#e8d5b0] flex items-center gap-1.5 truncate">
+                <Pickaxe className="w-3.5 h-3.5 text-[#f2a822] shrink-0" />
+                CLICK ANYWHERE TO MINE GEMS ({gemCount.toLocaleString()})
+              </span>
+              <span className="text-[#ffe26a] font-bold shrink-0 hidden xs:inline">
+                2D PARCHMENT EDITION
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Attached Right Vertical Wood Dock (Social Tabs — horizontal on mobile) */}
+        <div className="mt-2 sm:mt-3 sm:mb-3 sm:-ml-0.5 flex sm:flex-col items-center justify-center gap-2 p-2.5 rounded-xl sm:rounded-l-none bg-gradient-to-b from-[#4b3422] to-[#2e1e12] border-[3px] border-[#1a0f08] shadow-[4px_8px_18px_rgba(24,14,7,0.4)]">
+          {sideTabs.map(({ id, label, href, icon: Icon, bg }) => (
+            <a
+              key={id}
+              href={href}
+              target={id === 'email' ? undefined : '_blank'}
+              rel={id === 'email' ? undefined : 'noopener noreferrer'}
+              aria-label={label}
+              className={`flex-1 sm:flex-none w-full sm:w-[62px] py-2 sm:h-[64px] rounded-lg bg-gradient-to-b ${bg} border-2 border-[#1a0f08] shadow-[inset_0_2px_0_rgba(255,255,255,0.35),0_3px_0_#1a0f08] flex flex-col items-center justify-center gap-0.5 text-white hover:brightness-110 active:translate-y-0.5 transition-all`}
+            >
+              <Icon className="w-4 h-4 sm:w-5 sm:h-5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]" />
+              <span className="font-mono text-[9px] font-bold tracking-wider uppercase leading-none">
+                {label}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* Dark Engraved Wooden Status Plaque (Now Quest — replaces AD BANNER slot) */}
+      <div className="max-w-[760px] mx-auto mt-5 rounded-lg bg-gradient-to-b from-[#4d3625] to-[#2b1c12] border-[3px] border-[#826040] shadow-[0_6px_14px_rgba(24,14,7,0.35),inset_0_1px_0_rgba(255,224,160,0.2)] px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 text-center sm:text-left">
+        <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#d92b27] border-2 border-[#1a0f08] text-[#fff8e7] font-display text-xs tracking-wider shadow-[0_2px_0_#1a0f08]">
+          <Sparkles className="w-3.5 h-3.5 text-[#ffe26a]" />
+          NOW QUEST
+        </span>
+        <p className="text-xs sm:text-[13px] font-semibold text-[#efe0c2] leading-snug">
+          Skripsi Behaviour Tree NPC (Blackboard) · {currentStatus.currentObsession}
+        </p>
       </div>
     </section>
   )

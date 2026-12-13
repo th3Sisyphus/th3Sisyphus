@@ -1,14 +1,18 @@
 import React, { useMemo, useState } from 'react'
-import { ExternalLink, Github, Sun, Moon, Sunset, Activity } from 'lucide-react'
+import { ExternalLink, Github, ChevronLeft, ChevronRight } from 'lucide-react'
 import { projectsData, projectCategories } from '../data/portfolioData'
-import TabBar from './TabBar'
 
-export default function ProjectsSection({ currentBiome, onCycleBiome }) {
+export default function ProjectsSection() {
+  // Top Spotlight ("Featured Quests" — matches Kingdom Rush FEATURES band)
+  const [featuredIdx, setFeaturedIdx] = useState(0)
+
+  // Bottom Archive ("Project Archive" — matches Kingdom Rush SCREENSHOTS band)
   const [activeCategory, setActiveCategory] = useState('All')
+  const [archiveIdx, setArchiveIdx] = useState(3) // Default highlight CBAM or first in filter
 
-  const tabs = projectCategories.map((c) => ({ id: c, label: c }))
+  const featured = projectsData[featuredIdx] || projectsData[0]
 
-  const visibleProjects = useMemo(
+  const filteredProjects = useMemo(
     () =>
       activeCategory === 'All'
         ? projectsData
@@ -16,167 +20,253 @@ export default function ProjectsSection({ currentBiome, onCycleBiome }) {
     [activeCategory]
   )
 
-  const weatherIcons = {
-    daylight: <Sun className="w-4 h-4 text-[#f59e0b]" />,
-    sunset: <Sunset className="w-4 h-4 text-[#ff5722]" />,
-    starlight: <Moon className="w-4 h-4 text-[#00e5ff]" />,
+  const archiveProject = filteredProjects[archiveIdx] || filteredProjects[0]
+
+  const handleCategoryChange = (cat) => {
+    setActiveCategory(cat)
+    setArchiveIdx(0)
   }
 
   return (
-    <section id="projects" className="relative py-28 border-t-2 border-[#23232f]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="relative">
+      {/* BAND 2: FEATURED QUESTS (Left Wooden Frame + Right Narrative & Pagination Dots) */}
+      <div className="py-8 sm:py-10 px-5 sm:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+          {/* Left: Wooden Framed Project Preview */}
+          <div className="md:col-span-6">
+            <div className="kr-wood-frame relative rounded-xl p-3">
+              <span className="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-[#cfa366] border border-[#24150a]" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#cfa366] border border-[#24150a]" />
+              <span className="absolute bottom-1.5 left-1.5 w-2 h-2 rounded-full bg-[#cfa366] border border-[#24150a]" />
+              <span className="absolute bottom-1.5 right-1.5 w-2 h-2 rounded-full bg-[#cfa366] border border-[#24150a]" />
 
-        {/* Header & Biome Machine Wrap */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-          <div className="border-l-4 border-[#e62429] pl-4 sm:pl-6">
-            <span className="text-[#e62429] font-pixel text-xs tracking-wider uppercase block mb-1">
-              Excavated Code Modules
-            </span>
-            <h2 className="font-comic text-4xl sm:text-6xl text-[#f4f1ea] uppercase tracking-wide leading-none">
-              Crafted Artifacts
-            </h2>
-            <p className="mt-2 text-[#c8c4b9] font-mono text-sm max-w-xl">
-              Game AI, game dev, and full-stack systems engineered with clean architecture and playable mechanics.
-            </p>
-          </div>
-
-          {/* Retro Weather Controller */}
-          <button
-            type="button"
-            onClick={onCycleBiome}
-            className="self-start md:self-auto px-4 py-2 bg-[#121218] hover:bg-[#181822] text-[#f4f1ea] font-mono text-xs border-2 border-[#f4f1ea] shadow-[3px_3px_0px_#f59e0b] active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center gap-2.5"
-          >
-            {weatherIcons[currentBiome] || <Sun className="w-4 h-4 text-[#f59e0b]" />}
-            <span>[ BIOME ATMOSPHERE: <strong className="text-[#f59e0b] uppercase">{currentBiome}</strong> ]</span>
-          </button>
-        </div>
-
-        {/* Category Filter */}
-        <div className="mb-12">
-          <TabBar
-            tabs={tabs}
-            active={activeCategory}
-            onChange={setActiveCategory}
-            label="Filter artifacts by category"
-          />
-        </div>
-
-        {/* Artifacts Stack */}
-        <div className="space-y-16">
-          {visibleProjects.map((project, index) => {
-            const isReversed = index % 2 === 1
-            return (
-              <article
-                key={project.id}
-                className={`border-2 border-[#f4f1ea] bg-[#0a0a0c]/90 shadow-[6px_6px_0px_#e62429] p-6 sm:p-8 relative ${
-                  isReversed ? 'lg:border-r-8' : 'lg:border-l-8'
-                }`}
-              >
-                {/* Comic Cell Badge Header */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-[#23232f]">
-                  <div className="flex items-center gap-3 font-pixel text-xs">
-                    <span className="bg-[#e62429] text-[#f4f1ea] px-2.5 py-0.5 border border-[#f4f1ea]">
-                      #{String(index + 1).padStart(2, '0')}
+              <div className="relative rounded overflow-hidden border-2 border-[#8c6a43] bg-[#1a221d] aspect-[16/10.5] group">
+                <img
+                  src={featured.image}
+                  alt={featured.title}
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#160f0a]/95 via-[#160f0a]/65 to-transparent p-3 pt-8 flex items-end justify-between gap-2">
+                  <div>
+                    <span className="font-display text-base sm:text-lg text-[#ffe26a] tracking-wide drop-shadow-[0_2px_0_#1a0f08] block leading-none">
+                      {featured.title}
                     </span>
-                    <span className="text-[#f59e0b] uppercase tracking-wider">
-                      {project.subtitle}
+                    <span className="font-mono text-[10px] text-[#e6d7bd]">
+                      {featured.subtitle}
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-[#a39f94] bg-[#121218] px-2 py-0.5 border border-[#23232f]">
-                    CLASS: {project.category}
+                  <span className="px-2 py-0.5 rounded bg-[#d92b27] border border-[#1a0f08] text-[#fff8e7] font-mono text-[9.5px] font-bold uppercase shrink-0">
+                    #{String(featuredIdx + 1).padStart(2, '0')}
                   </span>
                 </div>
+              </div>
+            </div>
+          </div>
 
-                {/* Content Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Right: Featured Quests Narrative */}
+          <div className="md:col-span-6 space-y-3">
+            <div>
+              <h2 className="kr-heading text-2xl sm:text-3xl uppercase leading-none">
+                FEATURED QUESTS
+              </h2>
+              <p className="mt-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#8c4a19]">
+                {featured.title} · {featured.category}
+              </p>
+            </div>
 
-                  {/* Visual Preview Box */}
-                  <div className={`lg:col-span-5 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
-                    <div className="border-2 border-[#23232f] hover:border-[#f59e0b] bg-[#121218] p-2 relative group overflow-hidden transition-colors">
-                      {project.image ? (
-                        <>
-                          <div className="overflow-hidden">
-                            <img
-                              src={project.image}
-                              alt={`${project.title} preview`}
-                              className="w-full h-auto aspect-video object-cover transition-transform duration-500 group-hover:scale-105 [image-rendering:pixelated]"
-                              loading="lazy"
-                            />
-                          </div>
-                          <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-[#a39f94]">
-                            <span className="flex items-center gap-1 text-[#22c55e]">
-                              <Activity className="w-3 h-3" />
-                              IN-ENGINE SNAPSHOT
-                            </span>
-                            <span className="text-[#f59e0b]">3D PLANE SYNCED</span>
-                          </div>
-                        </>
-                      ) : (
-                        <>
-                          <div className="aspect-video bg-[#0a0a0c] border border-dashed border-[#23232f] flex flex-col items-center justify-center p-6 text-center">
-                            <span className="font-pixel text-[10px] text-[#f59e0b] uppercase tracking-widest border border-[#f59e0b]/40 bg-[#121218] px-2.5 py-1 mb-3">
-                              PREVIEW PENDING
-                            </span>
-                            <span className="font-comic text-2xl sm:text-3xl uppercase tracking-wide text-[#f4f1ea] leading-none">
-                              {project.title}
-                            </span>
-                            <span className="mt-1.5 font-mono text-xs text-[#a39f94]">
-                              {project.subtitle}
-                            </span>
-                          </div>
-                          <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-[#a39f94]">
-                            <span className="flex items-center gap-1 text-[#f59e0b]">
-                              <Activity className="w-3 h-3" />
-                              VISUAL PENDING
-                            </span>
-                            <span className="text-[#22c55e]">REPO READY</span>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
+            <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#4e3d2e]">
+              {featured.description}
+            </p>
 
-                  {/* Information & Narrative Box */}
-                  <div className={`lg:col-span-7 space-y-4 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
-                    <h3 className="font-comic text-3xl sm:text-5xl text-[#f4f1ea] uppercase tracking-wider leading-none">
-                      {project.title}
-                    </h3>
+            {/* Tech Tags */}
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {featured.tech.slice(0, 6).map((t) => (
+                <span
+                  key={t}
+                  className="px-2.5 py-0.5 rounded bg-[#e8dac0] border border-[#9e8666] text-[#3d291a] font-mono text-[10.5px] font-bold"
+                >
+                  {t}
+                </span>
+              ))}
+              {featured.tech.length > 6 && (
+                <span className="px-2 py-0.5 rounded bg-[#dfd0b3] border border-[#9e8666] text-[#5e442c] font-mono text-[10.5px] font-bold">
+                  +{featured.tech.length - 6}
+                </span>
+              )}
+            </div>
 
-                    <p className="text-[#c8c4b9] font-mono text-sm leading-relaxed">
-                      {project.description}
-                    </p>
-
-                    {/* Tech Specs */}
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {project.tech.map((spec) => (
-                        <span
-                          key={spec}
-                          className="bg-[#181822] text-[#f4f1ea] font-mono text-xs px-3 py-1 border border-[#23232f]"
-                        >
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Launch Action */}
-                    <div className="pt-2">
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-[#e62429] hover:bg-[#ff3338] text-[#f4f1ea] font-comic text-xl uppercase tracking-wider border-2 border-[#f4f1ea] shadow-[4px_4px_0px_#f59e0b] active:translate-x-0.5 active:translate-y-0.5 transition-all"
-                      >
-                        <Github className="w-5 h-5" />
-                        Launch Repository
-                        <ExternalLink className="w-4 h-4 ml-1" />
-                      </a>
-                    </div>
-                  </div>
-
+            {/* Action & Pagination Dots Row */}
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFeaturedIdx((prev) => (prev - 1 + projectsData.length) % projectsData.length)
+                  }
+                  aria-label="Previous featured project"
+                  className="w-7 h-7 rounded-full bg-[#e5d6ba] border-2 border-[#6e563d] text-[#2b1c11] flex items-center justify-center hover:bg-[#f2a822]"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <div className="flex items-center gap-1.5">
+                  {projectsData.map((p, idx) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setFeaturedIdx(idx)}
+                      aria-label={`View ${p.title}`}
+                      className={`rounded-full border transition-all ${
+                        idx === featuredIdx
+                          ? 'w-3 h-3 bg-[#f2a822] border-[#3d250f]'
+                          : 'w-2.5 h-2.5 bg-[#d7c8ae] border-[#8f7d63] hover:bg-[#c9b591]'
+                      }`}
+                    />
+                  ))}
                 </div>
-              </article>
-            )
-          })}
+                <button
+                  type="button"
+                  onClick={() => setFeaturedIdx((prev) => (prev + 1) % projectsData.length)}
+                  aria-label="Next featured project"
+                  className="w-7 h-7 rounded-full bg-[#e5d6ba] border-2 border-[#6e563d] text-[#2b1c11] flex items-center justify-center hover:bg-[#f2a822]"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <a
+                href={featured.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kr-btn-dark rounded-md px-3.5 py-1.5 font-display text-xs tracking-wider inline-flex items-center gap-1.5"
+              >
+                <Github className="w-3.5 h-3.5" />
+                VIEW REPO
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Parchment Divider between Band 2 & Band 3 */}
+      <div className="px-5 sm:px-10">
+        <div className="kr-divider" />
+      </div>
+
+      {/* BAND 3: PROJECT ARCHIVE (Left Category Gold/Stone Buttons + Right Sleek Tablet Device Frame) */}
+      <div className="py-8 sm:py-10 px-5 sm:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+          {/* Left: Category Switcher Buttons (matching MOBILE / FLASH in reference) */}
+          <div className="md:col-span-5 space-y-3.5">
+            <h2 className="kr-heading text-2xl sm:text-3xl uppercase leading-none">
+              PROJECT ARCHIVE
+            </h2>
+            <p className="text-xs sm:text-[13px] leading-relaxed text-[#574434]">
+              Pilih kategori proyek untuk melihat arsip aplikasi web full-stack, sistem NLP, dan
+              eksperimen Game AI.
+            </p>
+
+            {/* Stacked Beveled Filter Buttons */}
+            <div className="flex flex-col gap-2.5 max-w-[240px]" role="tablist" aria-label="Project categories">
+              {projectCategories.map((cat) => {
+                const isActive = activeCategory === cat
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => handleCategoryChange(cat)}
+                    className={`w-full py-2 px-4 rounded-lg font-display text-sm tracking-wider uppercase text-center ${
+                      isActive ? 'kr-btn-gold' : 'kr-btn-stone'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Archive Pagination Dots */}
+            <div className="pt-1 flex items-center gap-2 flex-wrap">
+              {filteredProjects.map((proj, idx) => (
+                <button
+                  key={proj.id}
+                  type="button"
+                  onClick={() => setArchiveIdx(idx)}
+                  aria-label={`Select ${proj.title}`}
+                  className={`rounded-full border transition-all ${
+                    idx === archiveIdx
+                      ? 'w-3 h-3 bg-[#f2a822] border-[#3d250f]'
+                      : 'w-2.5 h-2.5 bg-[#d7c8ae] border-[#8f7d63] hover:bg-[#c9b591]'
+                  }`}
+                />
+              ))}
+              <span className="ml-1 font-mono text-[10.5px] font-bold text-[#7d6852]">
+                {archiveIdx + 1} / {filteredProjects.length}
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Dark Tablet Bezel Showcase */}
+          <div className="md:col-span-7">
+            <div className="rounded-[20px] bg-gradient-to-b from-[#33302d] to-[#141312] border-[3px] border-[#4e4943] shadow-[0_14px_28px_rgba(24,14,7,0.42)] p-3.5 sm:p-4 relative">
+              {/* Subtle tablet camera dot */}
+              <span className="hidden sm:block absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#4a4642]" />
+
+              <div className="rounded-lg overflow-hidden border-2 border-[#0a0a0a] bg-[#16242e]">
+                {/* Top Preview Image */}
+                <div className="relative aspect-[16/9.5] overflow-hidden bg-[#121c24]">
+                  <img
+                    src={archiveProject.image}
+                    alt={`${archiveProject.title} archive screenshot`}
+                    className="w-full h-full object-cover object-top"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-0.5 rounded bg-[#101c24]/90 border border-[#6ee7f5]/60 text-[#8cf2ff] font-mono text-[10px] font-bold uppercase">
+                      {archiveProject.category}
+                    </span>
+                    <a
+                      href={archiveProject.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-2.5 py-0.5 rounded bg-[#f2a822] border border-[#1a0f08] text-[#24150a] font-mono text-[10px] font-extrabold uppercase inline-flex items-center gap-1 hover:bg-[#ffe26a]"
+                    >
+                      GITHUB
+                      <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Bottom Caption Deck inside Tablet */}
+                <div className="p-3.5 bg-[#121c24] border-t border-[#2d4454]">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-display text-lg text-[#fff7e6] tracking-wide leading-tight">
+                      {archiveProject.title}
+                    </h3>
+                    <span className="font-mono text-[10px] text-[#ffe26a] shrink-0">
+                      {archiveProject.subtitle}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#c6dce6] line-clamp-2">
+                    {archiveProject.description}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-1">
+                    {archiveProject.tech.slice(0, 5).map((item) => (
+                      <span
+                        key={item}
+                        className="px-2 py-0.5 rounded bg-[#1d303d] border border-[#3a5c73] text-[#d6edf7] font-mono text-[9.5px]"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

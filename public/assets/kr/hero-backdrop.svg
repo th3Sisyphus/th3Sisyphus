@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 560" width="1440" height="560" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5EB9D6"/>
+      <stop offset="46%" stop-color="#AEE0D8"/>
+      <stop offset="78%" stop-color="#E7D4A6"/>
+      <stop offset="100%" stop-color="#DFD1B5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="duneLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DFAD63"/>
+      <stop offset="68%" stop-color="#C6893F"/>
+      <stop offset="100%" stop-color="#DFD1B5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="duneRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9A054"/>
+      <stop offset="70%" stop-color="#B97B35"/>
+      <stop offset="100%" stop-color="#DFD1B5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="crystalGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B5FCFF"/>
+      <stop offset="50%" stop-color="#38D6F0"/>
+      <stop offset="100%" stop-color="#177A99"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF099"/>
+      <stop offset="48%" stop-color="#F7B724"/>
+      <stop offset="100%" stop-color="#BD6F0D"/>
+    </linearGradient>
+    <linearGradient id="crimsonShield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F24B4B"/>
+      <stop offset="100%" stop-color="#961A22"/>
+    </linearGradient>
+    <linearGradient id="stoneTower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A7662"/>
+      <stop offset="55%" stop-color="#6B5948"/>
+      <stop offset="100%" stop-color="#4A3C30"/>
+    </linearGradient>
+    <linearGradient id="grassTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7AC449"/>
+      <stop offset="100%" stop-color="#407A26"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky wash -->
+  <rect width="1440" height="560" fill="url(#skyGrad)"/>
+
+  <!-- Stylized Cartoon Clouds -->
+  <g fill="#FFFDF6" opacity="0.82">
+    <path d="M55 110 Q75 72 118 82 Q145 55 190 78 Q228 74 238 110 Z"/>
+    <path d="M290 72 Q308 46 342 54 Q366 36 398 58 Q424 58 430 78 Z" opacity="0.65"/>
+    <path d="M1015 84 Q1038 50 1076 62 Q1105 38 1146 60 Q1178 58 1188 86 Z" opacity="0.72"/>
+    <path d="M1215 124 Q1242 82 1288 94 Q1326 64 1378 90 Q1416 90 1428 124 Z"/>
+  </g>
+
+  <!-- Distant Frontier Cliffs -->
+  <path d="M0 325 L110 245 L215 288 L325 228 L445 310 L445 430 L0 430 Z" fill="#C9A875" opacity="0.65"/>
+  <path d="M995 315 L1115 232 L1230 282 L1340 218 L1440 285 L1440 430 L995 430 Z" fill="#C4A06C" opacity="0.65"/>
+
+  <!-- Foreground Warm Desert Frontier Dunes -->
+  <path d="M0 365 Q175 288 355 348 Q475 388 575 435 L575 550 L0 550 Z" fill="url(#duneLeft)"/>
+  <path d="M865 425 Q1050 296 1245 342 Q1355 368 1440 325 L1440 550 L865 550 Z" fill="url(#duneRight)"/>
+
+  <!-- LEFT CLUSTER: Floating Mining Island + Cyan Crystals + Golden Pickaxe -->
+  <g transform="translate(22, 130)">
+    <!-- Cyan Crystal Cluster bursting behind island -->
+    <g stroke="#183A47" stroke-width="4" stroke-linejoin="round">
+      <polygon points="188,125 224,22 258,105" fill="url(#crystalGrad)"/>
+      <polygon points="236,115 282,42 308,132" fill="url(#crystalGrad)"/>
+      <polygon points="164,132 182,66 212,126" fill="#6EEBF7"/>
+      <line x1="224" y1="26" x2="226" y2="112" stroke="#D9FFFF" stroke-width="3"/>
+      <line x1="280" y1="48" x2="270" y2="122" stroke="#D9FFFF" stroke-width="2.5"/>
+    </g>
+
+    <!-- Floating Island Rock Underside -->
+    <path d="M44 196 L276 202 L248 292 L188 336 L142 356 L92 302 L58 265 Z"
+          fill="#7D5636" stroke="#24170D" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M160 202 L276 202 L248 292 L188 336 L154 348 Z" fill="#5E3D24" opacity="0.72"/>
+    <!-- Floating rock pebbles -->
+    <polygon points="48,318 72,306 82,326 60,338" fill="#7D5636" stroke="#24170D" stroke-width="3.5"/>
+    <polygon points="242,322 268,312 274,334 250,342" fill="#6B472B" stroke="#24170D" stroke-width="3.5"/>
+
+    <!-- Lush Island Grass Canopy -->
+    <path d="M22 185 C40 120 128 96 226 118 C278 130 302 168 286 206 C248 220 218 202 182 214 C144 226 105 204 66 214 C36 222 14 205 22 185 Z"
+          fill="url(#grassTop)" stroke="#24170D" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M60 132 Q125 112 195 130" fill="none" stroke="#A6E66E" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Heroic Golden Pickaxe planted in the island -->
+    <g transform="translate(86, 62) rotate(-18)">
+      <!-- Wood shaft -->
+      <rect x="64" y="42" width="18" height="145" rx="6" fill="#8C582B" stroke="#24170D" stroke-width="4.5"/>
+      <line x1="70" y1="54" x2="70" y2="174" stroke="#B37642" stroke-width="3" stroke-linecap="round"/>
+      <!-- Curved Golden Pickaxe Head -->
+      <path d="M6 68 C36 16 110 16 140 68 L118 82 C98 50 48 50 28 82 Z"
+            fill="url(#goldGrad)" stroke="#24170D" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="57" y="28" width="32" height="32" rx="6" fill="#D48414" stroke="#24170D" stroke-width="4"/>
+      <path d="M36 46 Q73 28 110 46" fill="none" stroke="#FFF9D6" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Cute Cartoon Dwarf Miner Silhouette / Helmet on Left Edge -->
+    <g transform="translate(182, 160)">
+      <circle cx="48" cy="46" r="32" fill="#F2C6A0" stroke="#24170D" stroke-width="4.5"/>
+      <!-- Beard -->
+      <path d="M18 52 Q48 102 78 52 Q64 70 48 68 Q32 70 18 52 Z" fill="#C97028" stroke="#24170D" stroke-width="4"/>
+      <!-- Iron Helmet with Gold Band -->
+      <path d="M14 42 C16 10 80 10 82 42 Z" fill="#5D6B7A" stroke="#24170D" stroke-width="4.5"/>
+      <rect x="12" y="34" width="72" height="12" rx="4" fill="url(#goldGrad)" stroke="#24170D" stroke-width="3.5"/>
+      <!-- Glowing Miner Lamp -->
+      <circle cx="48" cy="24" r="9" fill="#FFF282" stroke="#24170D" stroke-width="3"/>
+      <!-- Eyes -->
+      <circle cx="37" cy="52" r="3.5" fill="#24170D"/>
+      <circle cx="59" cy="52" r="3.5" fill="#24170D"/>
+    </g>
+  </g>
+
+  <!-- RIGHT CLUSTER: Medieval Fortress Citadel + Crimson Shield + Companion Mage -->
+  <g transform="translate(1110, 118)">
+    <!-- Castle Tower Back -->
+    <g stroke="#24170D" stroke-width="5" stroke-linejoin="round">
+      <rect x="135" y="72" width="138" height="238" fill="url(#stoneTower)"/>
+      <!-- Battlements -->
+      <path d="M122 76 L122 44 L152 44 L152 62 L176 62 L176 44 L214 44 L214 62 L238 62 L238 44 L282 44 L282 76 Z" fill="#8C7762"/>
+      <!-- Pennant Flag -->
+      <line x1="204" y1="44" x2="204" y2="-4" stroke="#24170D" stroke-width="5" stroke-linecap="round"/>
+      <path d="M204 -2 L288 14 L254 24 L288 34 L204 40 Z" fill="#E62429" stroke="#24170D" stroke-width="4"/>
+      <!-- Glowing Arch Window -->
+      <path d="M188 144 Q204 114 220 144 L220 182 L188 182 Z" fill="#FFE066" stroke="#24170D" stroke-width="4"/>
+      <!-- Brick accents -->
+      <rect x="150" y="102" width="26" height="12" rx="2" fill="#59493B" stroke-width="2.5"/>
+      <rect x="234" y="198" width="26" height="12" rx="2" fill="#59493B" stroke-width="2.5"/>
+    </g>
+
+    <!-- Companion Hooded Mage Silhouette with Glowing Staff on Far Right -->
+    <g transform="translate(185, 195)">
+      <path d="M22 125 L36 42 C46 10 92 10 104 44 L120 125 Z" fill="#3D2D54" stroke="#24170D" stroke-width="4.5" stroke-linejoin="round"/>
+      <ellipse cx="68" cy="54" rx="24" ry="22" fill="#181224"/>
+      <circle cx="58" cy="54" r="5" fill="#6EE7F5"/>
+      <circle cx="77" cy="54" r="5" fill="#6EE7F5"/>
+      <!-- Magic Staff -->
+      <line x1="16" y1="18" x2="10" y2="132" stroke="#6E4726" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="16" cy="14" r="16" fill="#6EE7F5" stroke="#183A47" stroke-width="3.5"/>
+      <circle cx="13" cy="11" r="5" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

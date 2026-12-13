@@ -60,7 +60,7 @@ export const projectsData = [
     subtitle: "Aplikasi Pembelajaran Bahasa Indonesia (NLP)",
     description:
       "Aplikasi pembelajaran bahasa Indonesia berbasis cerita rakyat untuk anak melalui cerita tanya jawab antara anak dan narator. Berisi 3 menu (cerita rakyat, flashcard hewan, flashcard buah) yang membuat latihan bahasa Indonesia terasa seperti bercakap dengan narator, bukan mengerjakan ujian.",
-    image: null,
+    image: "/assets/project-celoteh.jpg",
     tech: [
       "Python",
       "Streamlit",
@@ -83,7 +83,7 @@ export const projectsData = [
     subtitle: "Pemantau Emisi Tertanam Karbon (Magang V-TEKI)",
     description:
       "Aplikasi web untuk menghitung emisi tertanam spesifik (SEE) per ton produk dari 10 kategori dokumen operasional perusahaan (tagihan PLN, faktur BBM, rekap pupuk, manifest limbah, dan lainnya). Dokumen dibaca otomatis, diperiksa oleh perusahaan, lalu disetujui oleh admin peninjau sebelum periode dikunci dan laporan final diterbitkan.",
-    image: null,
+    image: "/assets/project-cbam.jpg",
     tech: [
       "Python 3.11+",
       "FastAPI",
@@ -107,7 +107,7 @@ export const projectsData = [
     subtitle: "Portal Informasi Internal (Manajemen Konten Web)",
     description:
       "Aplikasi portal informasi internal yang mengelola dan menyajikan berbagai konten sehari-hari pada sebuah instansi.",
-    image: null,
+    image: "/assets/project-knowledgehub.png",
     tech: ["Drupal", "MariaDB", "Docker"],
     link: "https://github.com/th3Sisyphus/knowledgehub",
   },

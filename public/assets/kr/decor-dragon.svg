@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280">
+  <defs>
+    <linearGradient id="dragonRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2543B"/>
+      <stop offset="55%" stop-color="#BA1E1A"/>
+      <stop offset="100%" stop-color="#5E0E0D"/>
+    </linearGradient>
+    <linearGradient id="hornGold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFF0A6"/>
+      <stop offset="60%" stop-color="#E69E24"/>
+      <stop offset="100%" stop-color="#8C4E0E"/>
+    </linearGradient>
+    <linearGradient id="jawFire" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE873"/>
+      <stop offset="60%" stop-color="#F27A1A"/>
+      <stop offset="100%" stop-color="#9E1B14"/>
+    </linearGradient>
+  </defs>
+
+  <g stroke="#240B08" stroke-width="5.5" stroke-linejoin="round">
+    <!-- Curved Dragon Horns -->
+    <path d="M162 84 C186 42 228 24 260 32 C234 56 218 82 204 108 Z" fill="url(#hornGold)"/>
+    <path d="M124 94 C138 56 172 34 202 36 C182 58 170 78 160 104 Z" fill="url(#hornGold)"/>
+
+    <!-- Neck & Upper Head -->
+    <path d="M36 168 C52 108 112 72 198 76 L268 112 L268 258 L138 258 L82 214 L132 194 L46 190 Z" fill="url(#dragonRed)"/>
+
+    <!-- Glowing Open Roaring Mouth -->
+    <path d="M62 188 L156 184 L138 230 L74 226 Z" fill="url(#jawFire)"/>
+
+    <!-- Sharp Ivory Fangs -->
+    <polygon points="74,188 86,208 98,188" fill="#FFF9E6" stroke-width="3.5"/>
+    <polygon points="110,186 122,204 134,186" fill="#FFF9E6" stroke-width="3.5"/>
+    <polygon points="94,226 106,208 118,226" fill="#FFF9E6" stroke-width="3.5"/>
+
+    <!-- Brow Ridge & Glowing Fierce Eye -->
+    <path d="M98 136 L154 114 L168 134 L112 152 Z" fill="#8C1412"/>
+    <polygon points="110,144 152,126 146,154" fill="#FFE666" stroke-width="3.5"/>
+    <line x1="132" y1="134" x2="132" y2="152" stroke="#240B08" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Snout Nostril & Cheek Scale Plates -->
+    <ellipse cx="64" cy="160" rx="6" ry="4" fill="#240B08" stroke="none"/>
+    <path d="M174 166 Q204 154 232 174 Q206 190 174 182 Z" fill="#E87A35" stroke-width="3.5"/>
+  </g>
+
+  <!-- Fire Embers -->
+  <circle cx="38" cy="212" r="7" fill="#FFE066" stroke="#240B08" stroke-width="2.5"/>
+  <circle cx="24" cy="186" r="5" fill="#F27A1A"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260">
+  <defs>
+    <linearGradient id="cometTail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5CF2FF" stop-opacity="0.1"/>
+      <stop offset="55%" stop-color="#2FD8F2" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#D4FFFF"/>
+    </linearGradient>
+    <radialGradient id="cometCore" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#7AF4FF"/>
+      <stop offset="100%" stop-color="#118CA8"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Magic Aura -->
+  <ellipse cx="186" cy="186" rx="54" ry="54" fill="#38E8FF" opacity="0.22"/>
+
+  <!-- Swirling Comet Tail -->
+  <path d="M22 22 C88 62 144 108 206 168 L166 208 C108 144 62 88 22 22 Z"
+        fill="url(#cometTail)" stroke="#157087" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M68 58 Q128 104 182 162" fill="none" stroke="#E0FFFF" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Secondary Mini Comet -->
+  <path d="M16 116 Q56 146 92 184 L78 198 Q46 162 16 116 Z" fill="#4AE8FF" opacity="0.55"/>
+  <circle cx="88" cy="192" r="11" fill="#A6FAFF" stroke="#157087" stroke-width="2.5"/>
+
+  <!-- Main Crystal Comet Head -->
+  <circle cx="188" cy="188" r="34" fill="url(#cometCore)" stroke="#125566" stroke-width="4.5"/>
+  <circle cx="178" cy="178" r="10" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- Sparkle Stars -->
+  <g fill="#E8FFFF" stroke="#157087" stroke-width="1.5">
+    <path d="M126 56 L130 68 L142 72 L130 76 L126 88 L122 76 L110 72 L122 68 Z"/>
+    <path d="M74 132 L77 140 L85 143 L77 146 L74 154 L71 146 L63 143 L71 140 Z"/>
+  </g>
+</svg>

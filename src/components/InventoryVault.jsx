@@ -1,181 +1,273 @@
-import React, { useMemo, useState } from 'react'
-import { Sparkles, CheckCircle2, Package } from 'lucide-react'
+import React, { useState } from 'react'
+import { ChevronLeft, ChevronRight, Coffee, Cpu, Music, Gamepad2, Package } from 'lucide-react'
 import { inventoryData, playerProfile } from '../data/portfolioData'
-import TabBar from './TabBar'
 
-const TABS = [
-  { id: 'techArsenal', label: 'Tech Arsenal', caption: 'EQUIPPED ARTIFACTS', badge: 'ARTIFACT' },
-  { id: 'personalGear', label: 'Personal Gear', caption: 'DAILY LOADOUT', badge: 'ITEM' },
-  { id: 'tavernLogs', label: 'Tavern Logs', caption: 'HOBBY & MEDIA LOGS', badge: 'LOG' },
+const SEAL_STYLES = [
+  {
+    shape: 'rounded-full',
+    bg: 'from-[#ffe270] to-[#d48817]',
+    border: 'border-[#3b220b]',
+    titleColor: 'text-[#2b1608]',
+    subColor: 'text-[#4d2c0b]',
+    short: 'WEB CORE',
+    sub: 'HTML CSS JS',
+  },
+  {
+    shape: 'rounded-full',
+    bg: 'from-[#ffe270] to-[#d48817]',
+    border: 'border-[#3b220b]',
+    titleColor: 'text-[#2b1608]',
+    subColor: 'text-[#4d2c0b]',
+    short: 'NODE.JS',
+    sub: 'RUNTIME',
+  },
+  {
+    shape: 'rounded-xl',
+    bg: 'from-[#e63946] to-[#9c1b24]',
+    border: 'border-[#2b1608]',
+    titleColor: 'text-[#fff7e8]',
+    subColor: 'text-[#ffd2d5]',
+    short: 'LARAVEL',
+    sub: 'PHP STACK',
+  },
+  {
+    shape: 'rounded-xl',
+    bg: 'from-[#3b7dd8] to-[#204b8a]',
+    border: 'border-[#1a2438]',
+    titleColor: 'text-[#f5faff]',
+    subColor: 'text-[#bfe0ff]',
+    short: 'PYTHON',
+    sub: 'GAME AI',
+  },
+  {
+    shape: 'rounded-xl',
+    bg: 'from-[#e67e22] to-[#a64b0c]',
+    border: 'border-[#2b1608]',
+    titleColor: 'text-[#fff7eb]',
+    subColor: 'text-[#ffe0b2]',
+    short: 'MARIADB',
+    sub: 'SQL DB',
+  },
+  {
+    shape: 'rounded-xl',
+    bg: 'from-[#4ca64c] to-[#296929]',
+    border: 'border-[#142e14]',
+    titleColor: 'text-[#f2fff2]',
+    subColor: 'text-[#c4f5c4]',
+    short: 'POSTGRES',
+    sub: 'RELATIONAL',
+  },
 ]
 
-// Token badge dari inisial nama, mis. "PHP & Laravel" -> "PL"
-function toToken(name) {
-  const words = name.split(/[^A-Za-z0-9]+/).filter(Boolean)
-  return words
-    .slice(0, 3)
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase()
-}
+const VAULT_TABS = [
+  { id: 'techArsenal', label: 'Tech Arsenal' },
+  { id: 'personalGear', label: 'Personal Gear' },
+  { id: 'tavernLogs', label: 'Tavern Logs' },
+]
 
 export default function InventoryVault() {
+  const [bioIdx, setBioIdx] = useState(0)
   const [activeTab, setActiveTab] = useState('techArsenal')
-  const [selected, setSelected] = useState({})
+  const [selectedId, setSelectedId] = useState(inventoryData.techArsenal[0].id)
 
-  const tabMeta = TABS.find((t) => t.id === activeTab) || TABS[0]
+  const bioSlides = [
+    {
+      label: playerProfile.name.toUpperCase(),
+      quote: `"${playerProfile.bioShort}"`,
+    },
+    {
+      label: 'SKRIPSI GAME AI',
+      quote:
+        '"Sedang mendalami Pengembangan Context-Aware Behaviour Tree Berbasis Blackboard untuk Pengambilan Keputusan Companion NPC."',
+    },
+    {
+      label: playerProfile.location.toUpperCase(),
+      quote: `"Saat jauh dari editor kode: ${playerProfile.hobbies.join(', ')}. Obsesi terkini: ${playerProfile.currentStatus.currentObsession}."`,
+    },
+    {
+      label: 'PRINSIP KERJA',
+      quote:
+        '"Menjaga kode tetap terstruktur, arsitektur database rapi, dan kolaborasi tim berjalan ringan dari konsep sampai rilis."',
+    },
+  ]
 
-  const items = useMemo(
-    () =>
-      (inventoryData[activeTab] || []).map((item) => ({
-        ...item,
-        token: toToken(item.name),
-      })),
-    [activeTab]
-  )
+  const currentBio = bioSlides[bioIdx]
+  const currentItems = inventoryData[activeTab] || []
+  const inspectedItem = currentItems.find((item) => item.id === selectedId) || currentItems[0]
 
-  const activeData = items.find((i) => i.id === selected[activeTab]) || items[0]
+  const handleTabChange = (tabId) => {
+    setActiveTab(tabId)
+    const first = inventoryData[tabId]?.[0]
+    if (first) setSelectedId(first.id)
+  }
+
+  const getTabIcon = (category = '') => {
+    const c = category.toLowerCase()
+    if (c.includes('coffee')) return <Coffee className="w-4 h-4 text-[#8c4a19]" />
+    if (c.includes('music') || c.includes('instrument') || c.includes('audio'))
+      return <Music className="w-4 h-4 text-[#8c4a19]" />
+    if (c.includes('game')) return <Gamepad2 className="w-4 h-4 text-[#8c4a19]" />
+    if (c.includes('workstation')) return <Cpu className="w-4 h-4 text-[#8c4a19]" />
+    return <Package className="w-4 h-4 text-[#8c4a19]" />
+  }
 
   return (
-    <section id="vault" className="relative py-28 border-t-2 border-[#23232f] bg-[#0a0a0c]/80 backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="vault" className="relative py-8 sm:py-10 px-5 sm:px-10">
+      {/* Top 2-Column Split: Player Bio (Left) + Tech Arsenal Seals (Right) — mirroring Reviews + Our Awards! */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-8 items-start">
+        {/* Left: Player Bio Carousel */}
+        <div className="flex flex-col items-center text-center">
+          <h2 className="kr-heading text-2xl sm:text-3xl uppercase">PLAYER BIO</h2>
 
-        {/* Section Header */}
-        <div className="mb-10 border-l-4 border-[#f59e0b] pl-4 sm:pl-6">
-          <div className="flex items-center gap-2 text-[#f59e0b] font-pixel text-xs tracking-wider uppercase mb-1">
-            <Sparkles className="w-4 h-4" />
-            Equipment, Gear & Side Quests
-          </div>
-          <h2 className="font-comic text-4xl sm:text-6xl text-[#f4f1ea] uppercase tracking-wide leading-none">
-            The Vault
-          </h2>
-          <p className="mt-2 text-[#c8c4b9] font-mono text-sm max-w-2xl">
-            Semua artefak teknologi setara di sini: tanpa bar, tanpa persentase. Plus gear harian dan log hobi.
-          </p>
-        </div>
+          <div className="mt-4 w-full flex items-center justify-between gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setBioIdx((prev) => (prev - 1 + bioSlides.length) % bioSlides.length)}
+              aria-label="Previous bio note"
+              className="w-8 h-8 shrink-0 rounded-full bg-gradient-to-b from-[#786857] to-[#4f4337] border-2 border-[#2b1c11] text-[#f6efe0] flex items-center justify-center hover:brightness-110 active:translate-y-0.5 transition"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
 
-        {/* Tab Switcher */}
-        <div className="mb-8">
-          <TabBar
-            tabs={TABS}
-            active={activeTab}
-            onChange={setActiveTab}
-            label="Vault sections"
-          />
-        </div>
+            <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#4e3d2e] min-h-[96px] flex items-center justify-center px-1">
+              {currentBio.quote}
+            </p>
 
-        {/* Main Vault Panel */}
-        <div className="border-2 border-[#f4f1ea] bg-[#0a0a0c]/95 shadow-[8px_8px_0px_#e62429] p-6 sm:p-8">
-
-          {/* Vault Info Bar */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pb-6 mb-6 border-b-2 border-[#23232f] font-mono text-xs">
-            <div className="bg-[#121218] p-3 border border-[#23232f] flex flex-col justify-between gap-1">
-              <span className="font-pixel text-[11px] text-[#e62429]">ACTIVE SHELF</span>
-              <span className="font-comic text-xl text-[#f4f1ea] uppercase tracking-wider">
-                {tabMeta.label}
-              </span>
-            </div>
-            <div className="bg-[#121218] p-3 border border-[#23232f] flex flex-col justify-between gap-1">
-              <span className="font-pixel text-[11px] text-[#00e5ff] flex items-center gap-1.5">
-                <Package className="w-3.5 h-3.5" />
-                ITEMS STORED
-              </span>
-              <span className="font-comic text-xl text-[#f4f1ea] uppercase tracking-wider">
-                {items.length} {tabMeta.badge}
-                {items.length === 1 ? '' : 'S'}
-              </span>
-            </div>
-            <div className="bg-[#121218] p-3 border border-[#23232f] flex flex-col justify-between gap-1">
-              <span className="font-pixel text-[11px] text-[#f59e0b]">CLASS SPECIALIZATION</span>
-              <span className="font-comic text-xl text-[#f4f1ea] uppercase tracking-wider">
-                {playerProfile.role}
-              </span>
-            </div>
+            <button
+              type="button"
+              onClick={() => setBioIdx((prev) => (prev + 1) % bioSlides.length)}
+              aria-label="Next bio note"
+              className="w-8 h-8 shrink-0 rounded-full bg-gradient-to-b from-[#786857] to-[#4f4337] border-2 border-[#2b1c11] text-[#f6efe0] flex items-center justify-center hover:brightness-110 active:translate-y-0.5 transition"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
 
-          {/* Inventory Grid & Inspector Row */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Stone Pill Badge */}
+          <div className="mt-4 px-5 py-1.5 rounded-full bg-gradient-to-b from-[#6d6257] to-[#443b32] border-2 border-[#231a12] shadow-[0_3px_0_#231a12] text-[#f6efe0] font-bold text-[11px] tracking-wider uppercase">
+            {currentBio.label}
+          </div>
 
-            {/* Left: Item Slots Grid */}
-            <div className="lg:col-span-5">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-pixel text-xs text-[#a39f94] tracking-wider uppercase">
-                  {tabMeta.caption} [{items.length}]
-                </span>
-                <span className="font-mono text-[11px] text-[#f59e0b]">CLICK TO INSPECT</span>
-              </div>
+          {/* Pagination Dots */}
+          <div className="mt-4 flex items-center gap-2" role="tablist" aria-label="Bio slides">
+            {bioSlides.map((slide, idx) => (
+              <button
+                key={slide.label}
+                type="button"
+                onClick={() => setBioIdx(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                aria-selected={idx === bioIdx}
+                className={`rounded-full border transition-all ${
+                  idx === bioIdx
+                    ? 'w-3 h-3 bg-[#f2a822] border-[#3d250f]'
+                    : 'w-2.5 h-2.5 bg-[#d7c8ae] border-[#8f7d63] hover:bg-[#c9b591]'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {items.map((item) => {
-                  const isSelected = activeData && activeData.id === item.id
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setSelected((prev) => ({ ...prev, [activeTab]: item.id }))}
-                      aria-pressed={isSelected}
-                      className={`relative p-3 flex flex-col items-center justify-start text-center transition-all border-2 ${
-                        isSelected
-                          ? 'bg-[#181822] border-[#f59e0b] shadow-[4px_4px_0px_#e62429] -translate-y-1'
-                          : 'bg-[#121218] border-[#23232f] hover:border-[#f4f1ea] hover:bg-[#15151e]'
-                      }`}
-                    >
-                      <div
-                        className={`min-w-10 h-10 px-1.5 mb-2 flex items-center justify-center font-pixel text-xs font-bold border ${
-                          isSelected
-                            ? 'bg-[#f59e0b] text-[#0a0a0c] border-[#f4f1ea]'
-                            : 'bg-[#0a0a0c] text-[#f59e0b] border-[#23232f]'
-                        }`}
-                      >
-                        {item.token}
-                      </div>
+        {/* Right: Tech Arsenal Equal-Tier Medieval Seals (ZERO level bars / percentages!) */}
+        <div className="flex flex-col items-center text-center">
+          <h2 className="kr-heading text-2xl sm:text-3xl uppercase">TECH ARSENAL!</h2>
 
-                      <span className="font-comic text-base uppercase tracking-wider text-[#f4f1ea] leading-tight line-clamp-2">
-                        {item.name}
-                      </span>
-                      <span className="mt-1 font-mono text-[10px] text-[#a39f94]">
-                        {item.tag || item.category}
-                      </span>
+          {/* Vault Tab Switcher */}
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5" role="tablist" aria-label="Vault categories">
+            {VAULT_TABS.map((tab) => {
+              const isActive = activeTab === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleTabChange(tab.id)}
+                  className={`px-3 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider transition-all ${
+                    isActive
+                      ? 'kr-btn-gold'
+                      : 'bg-[#e6d7bd] text-[#4e3d2e] border-2 border-[#9e8666] hover:border-[#3d291a]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              )
+            })}
+          </div>
 
-                      {isSelected && (
-                        <span className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-[#e62429] border border-[#f4f1ea]"></span>
-                      )}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Right: Item Detail Inspector Pane */}
-            {activeData && (
-              <div className="lg:col-span-7 bg-[#121218] border-2 border-[#23232f] p-6 relative">
-                <div className="absolute top-4 right-4 flex items-center gap-1.5 text-[10px] font-pixel text-[#22c55e] bg-[#0a0a0c] px-2 py-1 border border-[#22c55e]/40">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  {activeTab === 'techArsenal' ? 'EQUIPPED' : 'STORED'}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 mb-3 pr-24">
-                  {activeData.tag && (
-                    <span className="inline-block bg-[#e62429] text-[#f4f1ea] font-pixel text-[10px] px-2.5 py-0.5 border border-[#f4f1ea] uppercase tracking-wider">
-                      {activeData.tag}
+          {/* Tech Arsenal Seals Grid (Equal-Tier Badges) */}
+          {activeTab === 'techArsenal' ? (
+            <div className="mt-4 grid grid-cols-3 gap-3 justify-items-center w-full max-w-[340px]">
+              {inventoryData.techArsenal.map((tech, idx) => {
+                const style = SEAL_STYLES[idx % SEAL_STYLES.length]
+                const isSelected = inspectedItem?.id === tech.id
+                return (
+                  <button
+                    key={tech.id}
+                    type="button"
+                    onClick={() => setSelectedId(tech.id)}
+                    aria-pressed={isSelected}
+                    className={`w-[88px] h-[72px] ${style.shape} bg-gradient-to-b ${style.bg} border-[3px] ${style.border} shadow-[0_4px_0_rgba(36,21,10,0.65),inset_0_2px_0_rgba(255,255,255,0.35)] flex flex-col items-center justify-center px-1.5 transition-transform hover:-translate-y-0.5 active:translate-y-0.5 ${
+                      isSelected ? 'ring-2 ring-[#2b1c11] ring-offset-2 ring-offset-[#f6efe0] scale-105' : ''
+                    }`}
+                  >
+                    <span className={`font-display text-xs leading-tight tracking-wide ${style.titleColor}`}>
+                      {style.short}
                     </span>
-                  )}
-                  <span className="inline-block bg-[#0a0a0c] text-[#f59e0b] font-pixel text-[10px] px-2.5 py-0.5 border border-[#23232f] uppercase tracking-wider">
-                    {activeData.category}
-                  </span>
-                </div>
+                    <span className={`font-sans text-[8.5px] font-extrabold uppercase tracking-wider mt-0.5 ${style.subColor}`}>
+                      {style.sub}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            /* Personal Gear & Tavern Logs Interactive Grid */
+            <div className="mt-4 grid grid-cols-2 gap-2.5 w-full">
+              {currentItems.map((item) => {
+                const isSelected = inspectedItem?.id === item.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedId(item.id)}
+                    aria-pressed={isSelected}
+                    className={`text-left p-3 rounded-lg border-2 transition-all ${
+                      isSelected
+                        ? 'bg-[#e6d5b8] border-[#3d291a] shadow-[0_3px_0_#3d291a]'
+                        : 'bg-[#efe6d4] border-[#b59f7e] hover:border-[#5d422b]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 mb-1">
+                      {getTabIcon(item.category)}
+                      <span className="font-mono text-[9.5px] font-bold uppercase text-[#8c4a19]">
+                        {item.category}
+                      </span>
+                    </div>
+                    <p className="font-display text-sm text-[#2b1c11] leading-snug">
+                      {item.name}
+                    </p>
+                  </button>
+                )
+              })}
+            </div>
+          )}
 
-                <h3 className="font-comic text-3xl sm:text-4xl text-[#f4f1ea] uppercase tracking-wider leading-none">
-                  {activeData.name}
-                </h3>
-
-                <p className="mt-6 text-[#c8c4b9] font-mono text-xs sm:text-sm leading-relaxed border-t border-[#23232f] pt-4">
-                  {activeData.desc}
-                </p>
+          {/* Compact Inspector Caption Strip */}
+          {inspectedItem && (
+            <div className="mt-4 w-full rounded-lg bg-[#ece1cb] border-2 border-[#b59f7e] px-3.5 py-2.5 text-left">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display text-sm text-[#2b1c11] tracking-wide">
+                  {inspectedItem.name}
+                </span>
+                <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#dfd0b3] text-[#5e442c] border border-[#b59f7e]">
+                  {inspectedItem.tag || inspectedItem.category}
+                </span>
               </div>
-            )}
-
-          </div>
+              <p className="mt-1 text-xs text-[#574434] leading-relaxed">
+                {inspectedItem.desc}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>

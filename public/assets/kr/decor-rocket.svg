@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" width="260" height="280">
+  <defs>
+    <linearGradient id="smokeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6B655E"/>
+      <stop offset="100%" stop-color="#36322E"/>
+    </linearGradient>
+    <linearGradient id="flameGrad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFF28A"/>
+      <stop offset="45%" stop-color="#F79E1B"/>
+      <stop offset="100%" stop-color="#E62429"/>
+    </linearGradient>
+    <linearGradient id="hullGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2ECE0"/>
+      <stop offset="55%" stop-color="#B8AEA0"/>
+      <stop offset="100%" stop-color="#786F63"/>
+    </linearGradient>
+    <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFD666"/>
+      <stop offset="100%" stop-color="#B86B14"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cartoon Smoke Puffs -->
+  <g stroke="#241A12" stroke-width="4.5" stroke-linejoin="round">
+    <circle cx="198" cy="64" r="46" fill="url(#smokeGrad)"/>
+    <circle cx="164" cy="108" r="34" fill="url(#smokeGrad)"/>
+    <circle cx="136" cy="140" r="24" fill="#59534C"/>
+    <path d="M180 42 Q204 34 220 52" fill="none" stroke="#8C857C" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Flame Plume -->
+  <path d="M148 134 Q102 152 84 192 Q128 178 158 152 Z"
+        fill="url(#flameGrad)" stroke="#241A12" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M138 144 Q112 156 102 178 Q126 168 144 152 Z" fill="#FFF7B2"/>
+
+  <!-- Steampunk Rocket Body pointing bottom-left -->
+  <g transform="translate(88, 198) rotate(-135)">
+    <!-- Fins -->
+    <path d="M-26 -10 L-44 26 L-18 16 Z" fill="#D9362B" stroke="#241A12" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M26 -10 L44 26 L18 16 Z" fill="#D9362B" stroke="#241A12" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Main Fuselage -->
+    <path d="M0 -68 C22 -44 28 -12 24 22 L-24 22 C-28 -12 -22 -44 0 -68 Z"
+          fill="url(#hullGrad)" stroke="#241A12" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Brass Nose Cone -->
+    <path d="M0 -68 C13 -54 20 -38 22 -24 L-22 -24 C-20 -38 -13 -54 0 -68 Z"
+          fill="url(#brassGrad)" stroke="#241A12" stroke-width="4.5"/>
+    <!-- Porthole Window -->
+    <circle cx="0" cy="-4" r="11" fill="#5CE1F5" stroke="#241A12" stroke-width="3.5"/>
+    <circle cx="-3" cy="-7" r="3.5" fill="#FFFFFF"/>
+    <!-- Rivets -->
+    <circle cx="-14" cy="14" r="2.5" fill="#241A12"/>
+    <circle cx="0" cy="14" r="2.5" fill="#241A12"/>
+    <circle cx="14" cy="14" r="2.5" fill="#241A12"/>
+  </g>
+</svg>

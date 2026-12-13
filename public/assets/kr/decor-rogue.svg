@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 210" width="210" height="210">
+  <defs>
+    <linearGradient id="hoodGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A6C50"/>
+      <stop offset="60%" stop-color="#5E4632"/>
+      <stop offset="100%" stop-color="#38281B"/>
+    </linearGradient>
+    <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF2A6"/>
+      <stop offset="55%" stop-color="#F5B041"/>
+      <stop offset="100%" stop-color="#B86B14"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cloak & Hood Peeking Right -->
+  <g stroke="#1E140B" stroke-width="5" stroke-linejoin="round">
+    <!-- Back Cape -->
+    <path d="M36 168 L52 72 C64 26 132 20 162 48 C172 86 166 138 148 176 L46 182 Z" fill="url(#hoodGrad)"/>
+    <!-- Hood Rim Fold -->
+    <path d="M126 36 C158 46 172 92 150 144 C128 156 96 150 86 122 C78 88 94 42 126 36 Z" fill="#1C140E"/>
+    <!-- Glowing Companion NPC Eyes -->
+    <ellipse cx="118" cy="96" rx="7.5" ry="9" fill="#FFE066" stroke="none"/>
+    <ellipse cx="142" cy="98" rx="7.5" ry="9" fill="#FFE066" stroke="none"/>
+    <!-- Scarf Trim -->
+    <path d="M62 142 Q115 162 162 142 L156 172 Q112 186 58 170 Z" fill="#C9332B"/>
+    <!-- Shoulder Pauldron -->
+    <path d="M36 132 C54 114 88 122 92 152 C74 166 44 164 36 132 Z" fill="#7D8C99"/>
+    <!-- Mini Golden Dagger/Pickaxe Glint -->
+    <path d="M18 146 Q48 112 84 128 L72 144 Q48 134 30 156 Z" fill="url(#bladeGrad)" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,45 +1,40 @@
 import React from 'react'
-import { ArrowUp, Terminal, ShieldAlert } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
+import { playerProfile } from '../data/portfolioData'
 
 export default function Footer() {
   return (
-    <footer className="relative border-t-2 border-[#23232f] bg-[#0a0a0c] py-12 text-[#a39f94]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#23232f]">
+    <footer className="relative z-20 w-full bg-gradient-to-b from-[#2b221c] to-[#16110e] border-t-[3px] border-[#6e5338] text-[#cbbca4]">
+      <div className="max-w-[920px] mx-auto px-5 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        {/* Left Crest */}
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-b from-[#ffe26a] to-[#c47710] border-2 border-[#140c07] shadow-[0_2px_0_#0f0905] flex items-center justify-center font-display text-xl text-[#24150a]">
+            D
+          </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="font-comic text-3xl text-[#f4f1ea] tracking-wider uppercase">
-                Yehezkiel Darren
-              </span>
-              <span className="bg-[#e62429] text-[#f4f1ea] font-pixel text-[10px] px-2 py-0.5 border border-[#f4f1ea]">
-                TH3_SISYPHUS
-              </span>
-            </div>
-            <p className="mt-1 font-mono text-xs text-[#c8c4b9]">
-              3D WebGL Interactive Comic &amp; 2D Sandbox Portfolio Experience.
-            </p>
-          </div>
-
-          {/* Jump to top */}
-          <a
-            href="#hero"
-            className="flex items-center gap-2 px-4 py-2 bg-[#121218] hover:bg-[#181822] text-[#f4f1ea] font-mono text-xs border border-[#23232f] hover:border-[#f59e0b] transition-colors"
-          >
-            <span>Ascend to Surface</span>
-            <ArrowUp className="w-4 h-4 text-[#f59e0b]" />
-          </a>
-        </div>
-
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[#78716c]">
-          <p>
-            Built with React 19, Three.js, R3F, Drei, GSAP ScrollTrigger, Lenis &amp; Tailwind CSS.
-          </p>
-          <div className="flex items-center gap-3 font-pixel text-[10px] text-[#f59e0b]">
-            <span>STATUS: SHAFT LEVEL DEPTH -21m</span>
-            <span>•</span>
-            <span>FPS: 60</span>
+            <span className="font-display text-sm tracking-wider text-[#f3e3c3] block leading-none">
+              DURENZZ STUDIO
+            </span>
+            <span className="font-mono text-[10px] text-[#a39178]">
+              @{playerProfile.handle} · {playerProfile.location}
+            </span>
           </div>
         </div>
+
+        {/* Center Copyright */}
+        <p className="text-xs text-[#a89880]">
+          Copyright &copy; {new Date().getFullYear()} {playerProfile.name}. All rights reserved.
+        </p>
+
+        {/* Back to Top */}
+        <a
+          href="#hero"
+          aria-label="Back to top"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#231912] border border-[#6e5338] hover:border-[#ffe26a] text-[#e8d5b0] hover:text-[#ffe26a] font-mono text-[10.5px] font-bold uppercase transition"
+        >
+          TOP
+          <ArrowUp className="w-3.5 h-3.5" />
+        </a>
       </div>
     </footer>
   )

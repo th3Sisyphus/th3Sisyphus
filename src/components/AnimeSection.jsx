@@ -1,262 +1,100 @@
-import React, { useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Sparkles, Tv } from 'lucide-react'
+import React, { useState } from 'react'
+import { Tv, Sparkles } from 'lucide-react'
 import { animeData } from '../data/portfolioData'
-import TabBar from './TabBar'
 
 export default function AnimeSection() {
   const [activeTab, setActiveTab] = useState('favorites')
-  const [spotlightId, setSpotlightId] = useState(animeData.items.favorites[0].id)
-  const [slideIndex, setSlideIndex] = useState(0)
-  const trackRef = useRef(null)
-  const cardRefs = useRef([])
-
-  const tabMeta = animeData.tabs.find((t) => t.id === activeTab) || animeData.tabs[0]
   const items = animeData.items[activeTab] || []
-  const spotlight = items.find((item) => item.id === spotlightId) || items[0]
-  const spotlightNum = Math.max(1, items.findIndex((item) => item.id === spotlight?.id) + 1)
-
-  const tabs = animeData.tabs.map((t) => ({
-    id: t.id,
-    label: `${t.label} (${(animeData.items[t.id] || []).length})`,
-  }))
-
-  const handleTabChange = (nextTab) => {
-    setActiveTab(nextTab)
-    setSpotlightId(animeData.items[nextTab]?.[0]?.id || null)
-    setSlideIndex(0)
-    cardRefs.current = []
-    if (trackRef.current) {
-      trackRef.current.scrollLeft = 0
-    }
-  }
-
-  const scrollToSlide = (nextIdx) => {
-    if (!items.length) return
-    const idx = (nextIdx + items.length) % items.length
-    setSlideIndex(idx)
-    setSpotlightId(items[idx].id)
-
-    const track = trackRef.current
-    const card = cardRefs.current[idx]
-    if (track && card) {
-      track.scrollTo({
-        left: card.offsetLeft - track.offsetLeft,
-        behavior: 'smooth',
-      })
-    }
-  }
+  const { quote } = animeData
 
   return (
-    <section id="anime" className="relative py-28 border-t-2 border-[#23232f] bg-[#0a0a0c]/85">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Section Header */}
-        <div className="mb-10 border-l-4 border-[#e62429] pl-4 sm:pl-6">
-          <span className="text-[#e62429] font-pixel text-xs tracking-wider uppercase flex items-center gap-2 mb-1">
-            <Tv className="w-4 h-4" />
-            Anime Watchlist &amp; Archive
+    <section id="anime" className="relative py-8 sm:py-10 px-5 sm:px-10">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <span className="font-mono text-[10.5px] font-bold uppercase tracking-widest text-[#9c1b24] inline-flex items-center gap-1.5">
+            <Tv className="w-3.5 h-3.5" />
+            ANIME WATCHLIST &amp; ARCHIVE
           </span>
-          <h2 className="font-comic text-4xl sm:text-6xl text-[#f4f1ea] uppercase tracking-wide leading-none">
-            Anime Log
+          <h2 className="mt-1 kr-heading text-2xl sm:text-3xl uppercase leading-none">
+            ANIME LOG
           </h2>
-          <p className="mt-2 text-[#c8c4b9] font-mono text-sm max-w-xl">
-            Daftar anime favorit, tontonan ongoing, arsip selesai, dan karakter pilihan.
-          </p>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="mb-8">
-          <TabBar
-            tabs={tabs}
-            active={activeTab}
-            onChange={handleTabChange}
-            label="Filter anime archive by category"
+        {/* Parchment Category Tabs */}
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Anime categories">
+          {animeData.tabs.map((tab) => {
+            const isActive = activeTab === tab.id
+            const count = (animeData.items[tab.id] || []).length
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-3 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider transition-all ${
+                  isActive
+                    ? 'kr-btn-gold'
+                    : 'bg-[#e8dac0] text-[#4e3d2e] border-2 border-[#9e8666] hover:border-[#3d291a]'
+                }`}
+              >
+                {tab.label} ({count})
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Compact Soul Society Quote Plaque */}
+      <div className="mb-5 rounded-xl overflow-hidden border-[3px] border-[#24150a] bg-gradient-to-r from-[#2c1d13] via-[#3a2618] to-[#24160e] text-[#f6efe0] shadow-[0_6px_16px_rgba(24,14,7,0.3)] flex flex-col sm:flex-row items-stretch">
+        <div className="sm:w-36 h-28 sm:h-auto shrink-0 relative overflow-hidden border-b-2 sm:border-b-0 sm:border-r-2 border-[#8c6a43]">
+          <img
+            src={quote.image}
+            alt={quote.character}
+            className="w-full h-full object-cover object-top"
+            loading="lazy"
           />
         </div>
-
-        {/* Middle-Panel Reference Split Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 border-2 border-[#f4f1ea] bg-[#0a0a0c] shadow-[8px_8px_0px_#e62429]">
-
-          {/* Left Accent Spotlight Rail */}
-          <div className="lg:col-span-4 bg-[#f59e0b] p-5 sm:p-6 flex flex-col justify-between border-b-2 lg:border-b-0 lg:border-r-2 border-[#f4f1ea]">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-pixel text-xs text-[#0a0a0c] font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
-                {tabMeta.railLabel}
-              </span>
-              <span className="font-pixel text-xs text-[#0a0a0c] font-bold">
-                {String(spotlightNum).padStart(2, '0')}/{String(items.length).padStart(2, '0')}
-              </span>
-            </div>
-
-            {spotlight && (
-              <div className="mt-4 flex-1 border-4 border-[#0a0a0c] bg-[#0a0a0c] shadow-[6px_6px_0px_#0a0a0c] flex flex-col justify-between overflow-hidden">
-                <div className="relative min-h-[190px] bg-[#121218] flex flex-col items-center justify-center overflow-hidden p-4">
-                  {spotlight.image ? (
-                    <img
-                      src={spotlight.image}
-                      alt={spotlight.title}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <>
-                      <span className="font-comic text-8xl text-[#1e1e2b] select-none leading-none">
-                        #{String(spotlightNum).padStart(2, '0')}
-                      </span>
-                      <span className="mt-2 bg-[#e62429] text-[#f4f1ea] font-pixel text-[10px] px-2.5 py-0.5 border border-[#f4f1ea] uppercase">
-                        {spotlight.tag}
-                      </span>
-                      <span className="mt-3 w-12 h-0.5 bg-[#e62429]" />
-                    </>
-                  )}
-                </div>
-
-                <div className="p-4 bg-[#0a0a0c] border-t-2 border-[#23232f]">
-                  <span className="font-pixel text-[10px] text-[#f59e0b] uppercase block">
-                    {spotlight.subtitle}
-                  </span>
-                  <h4 className="font-comic text-3xl text-[#f4f1ea] uppercase tracking-wide leading-none mt-1">
-                    {spotlight.title}
-                  </h4>
-                  <p className="font-mono text-xs text-[#c8c4b9] mt-2 leading-relaxed">
-                    {spotlight.note}
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Right Stage & Horizontal Slider */}
-          <div className="lg:col-span-8 bg-[#0a0a0c] p-5 sm:p-7 flex flex-col justify-between min-w-0">
-            <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 mb-5 border-b-2 border-[#23232f]">
-              <h3 className="font-comic text-4xl sm:text-6xl text-[#f4f1ea] uppercase tracking-wide leading-none">
-                {tabMeta.stageTitle}
-              </h3>
-              <span className="font-pixel text-[11px] text-[#f59e0b] uppercase shrink-0">
-                {items.length} {items.length === 1 ? 'ENTRY' : 'ENTRIES'}
-              </span>
-            </div>
-
-            {/* Horizontal Track */}
-            <div
-              ref={trackRef}
-              className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 [&::-webkit-scrollbar]:hidden"
-              style={{ scrollbarWidth: 'none' }}
-            >
-              {items.map((item, idx) => {
-                const isSelected = spotlight && spotlight.id === item.id
-                const widthClass =
-                  items.length === 1 ? 'w-full sm:w-3/4' : 'w-[85%] sm:w-[calc(50%-0.5rem)]'
-
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    ref={(el) => {
-                      cardRefs.current[idx] = el
-                    }}
-                    onClick={() => scrollToSlide(idx)}
-                    aria-pressed={isSelected}
-                    className={`shrink-0 snap-start text-left border-2 transition-all flex flex-col justify-between overflow-hidden min-h-[250px] ${widthClass} ${
-                      isSelected
-                        ? 'border-[#f59e0b] bg-[#181822] shadow-[4px_4px_0px_#e62429]'
-                        : 'border-[#23232f] bg-[#121218] hover:border-[#f4f1ea]'
-                    }`}
-                  >
-                    <div className="relative w-full h-36 bg-[#0a0a0c] border-b border-[#23232f] flex items-center justify-center overflow-hidden">
-                      {item.image ? (
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="w-full h-full object-cover"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <>
-                          <span className="font-comic text-6xl text-[#23232f] select-none">
-                            #{String(idx + 1).padStart(2, '0')}
-                          </span>
-                          <span className="absolute top-3 left-3 bg-[#e62429] text-[#f4f1ea] font-pixel text-[10px] px-2 py-0.5 uppercase">
-                            {item.tag}
-                          </span>
-                        </>
-                      )}
-                    </div>
-
-                    <div className="w-full p-4 flex items-end justify-between gap-3 flex-1">
-                      <div className="min-w-0">
-                        <h4 className="font-comic text-2xl sm:text-3xl text-[#f4f1ea] uppercase leading-none truncate">
-                          {item.title}
-                        </h4>
-                        <span className="block font-mono text-[11px] text-[#f59e0b] mt-1">
-                          {item.subtitle}
-                        </span>
-                        <p className="font-mono text-xs text-[#c8c4b9] mt-1.5 line-clamp-2">
-                          {item.note}
-                        </p>
-                      </div>
-
-                      <span
-                        className={`w-8 h-8 shrink-0 flex items-center justify-center border-2 transition-colors ${
-                          isSelected
-                            ? 'bg-[#f59e0b] text-[#0a0a0c] border-[#f4f1ea]'
-                            : 'bg-[#0a0a0c] text-[#f4f1ea] border-[#23232f]'
-                        }`}
-                      >
-                        <ChevronRight className="w-4 h-4" />
-                      </span>
-                    </div>
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Bottom Slider Controls */}
-            <div className="mt-5 pt-4 border-t border-[#23232f] flex items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-2">
-                {items.map((item, idx) => {
-                  const isCurrent = idx === slideIndex
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => scrollToSlide(idx)}
-                      aria-label={`Slide ${idx + 1}: ${item.title}`}
-                      className={`h-2.5 transition-all ${
-                        isCurrent
-                          ? 'w-7 bg-[#f59e0b] border border-[#f4f1ea]'
-                          : 'w-2.5 bg-[#23232f] hover:bg-[#a39f94]'
-                      }`}
-                    />
-                  )
-                })}
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => scrollToSlide(slideIndex - 1)}
-                  disabled={items.length <= 1}
-                  aria-label="Previous slide"
-                  className="border-2 border-[#f4f1ea] bg-[#121218] hover:bg-[#e62429] disabled:opacity-40 disabled:hover:bg-[#121218] p-2 text-[#f4f1ea] transition-colors"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSlide(slideIndex + 1)}
-                  disabled={items.length <= 1}
-                  aria-label="Next slide"
-                  className="border-2 border-[#f4f1ea] bg-[#121218] hover:bg-[#e62429] disabled:opacity-40 disabled:hover:bg-[#121218] p-2 text-[#f4f1ea] transition-colors"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
+        <div className="p-4 flex flex-col justify-center">
+          <span className="font-mono text-[9.5px] font-bold uppercase tracking-widest text-[#ffe26a] inline-flex items-center gap-1">
+            <Sparkles className="w-3 h-3" />
+            {quote.anime} · {quote.character}
+          </span>
+          <p className="mt-1 font-display text-lg sm:text-xl text-[#fff8e7] tracking-wide">
+            &ldquo;{quote.romaji}&rdquo;
+          </p>
+          <p className="text-xs text-[#d9c39b]">
+            {quote.japanese} — <span className="italic">{quote.translation}</span>
+          </p>
         </div>
+      </div>
+
+      {/* Anime Cards Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+        {items.map((item, idx) => (
+          <div
+            key={item.id}
+            className="rounded-lg bg-[#ede2cc] border-2 border-[#9e8666] shadow-[0_3px_0_#b59f7e] p-3.5 flex flex-col justify-between gap-2"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 font-mono text-[9.5px]">
+                <span className="px-2 py-0.5 rounded bg-[#9c1b24] text-[#fff8e7] font-bold uppercase">
+                  {item.tag}
+                </span>
+                <span className="font-bold text-[#8c4a19]">
+                  #{String(idx + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <h3 className="mt-2 font-display text-base text-[#2b1c11] leading-snug">
+                {item.title}
+              </h3>
+              <p className="font-mono text-[10px] font-semibold text-[#7d532d]">
+                {item.subtitle}
+              </p>
+            </div>
+            <p className="text-[11.5px] text-[#574434] leading-relaxed">{item.note}</p>
+          </div>
+        ))}
       </div>
     </section>
   )

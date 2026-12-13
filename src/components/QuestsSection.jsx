@@ -1,66 +1,58 @@
 import React from 'react'
+import { Shield, Compass } from 'lucide-react'
 import { questsData } from '../data/portfolioData'
 
 export default function QuestsSection() {
   return (
-    <section id="quests" className="relative py-28 border-t-2 border-[#23232f] bg-[#0a0a0c]/85">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="quests" className="relative py-8 sm:py-10 px-5 sm:px-10">
+      <div className="text-center mb-6">
+        <span className="font-mono text-[10.5px] font-bold uppercase tracking-widest text-[#8c4a19] inline-flex items-center gap-1.5">
+          <Compass className="w-3.5 h-3.5" />
+          GUILD CHRONICLES &amp; EXPERIENCE
+        </span>
+        <h2 className="mt-1 kr-heading text-2xl sm:text-3xl uppercase">
+          QUEST LOGS
+        </h2>
+      </div>
 
-        {/* Section Header */}
-        <div className="mb-14 border-l-4 border-[#00e5ff] pl-4 sm:pl-6">
-          <span className="text-[#00e5ff] font-pixel text-xs tracking-wider uppercase block mb-1">
-            Archived Missions & Academic Campaigns
-          </span>
-          <h2 className="font-comic text-4xl sm:text-6xl text-[#f4f1ea] uppercase tracking-wide leading-none">
-            Quest Chronicle
-          </h2>
-          <p className="mt-2 text-[#c8c4b9] font-mono text-sm max-w-xl">
-            Pengalaman magang, perjalanan kuliah, kepemimpinan proyek, dan side quest di luar layar.
-          </p>
-        </div>
-
-        {/* Quests Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {questsData.map((quest) => (
-            <article
-              key={quest.id}
-              className="border-2 border-[#f4f1ea] bg-[#0a0a0c]/90 p-6 sm:p-7 shadow-[6px_6px_0px_#e62429] flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#23232f]">
-                  <span className="font-pixel text-[11px] text-[#22c55e] uppercase">{quest.period}</span>
-                  <span className="bg-[#121218] text-[#f59e0b] font-pixel text-xs px-2.5 py-0.5 border border-[#23232f] uppercase">
-                    {quest.type}
-                  </span>
-                </div>
-
-                <span className="font-mono text-xs text-[#e62429] uppercase tracking-wider block font-semibold mb-1">
-                  {quest.organization}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {questsData.map((quest) => (
+          <article
+            key={quest.id}
+            className="rounded-lg bg-[#ede2cc] border-2 border-[#9e8666] shadow-[0_3px_0_#b59f7e] p-4 flex flex-col justify-between gap-3"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                <span className="px-2 py-0.5 rounded bg-[#3d291a] text-[#ffe26a] font-bold uppercase inline-flex items-center gap-1">
+                  <Shield className="w-3 h-3" />
+                  {quest.type}
                 </span>
-
-                <h3 className="font-comic text-2xl sm:text-4xl text-[#f4f1ea] uppercase tracking-wide leading-none">
-                  {quest.title}
-                </h3>
-
-                <p className="mt-3 text-[#c8c4b9] font-mono text-xs sm:text-sm leading-relaxed">
-                  {quest.description}
-                </p>
+                <span className="font-bold text-[#7d532d]">{quest.period}</span>
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-6 mt-4 border-t border-[#23232f]">
-                {quest.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="bg-[#121218] text-[#f4f1ea] font-mono text-xs px-2.5 py-1 border border-[#23232f]"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
+              <h3 className="mt-2 font-display text-lg text-[#2b1c11] leading-snug">
+                {quest.title}
+              </h3>
+              <p className="font-mono text-[11px] font-bold text-[#8c4a19]">
+                {quest.organization}
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-[#4e3d2e]">
+                {quest.description}
+              </p>
+            </div>
 
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {quest.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2 py-0.5 rounded bg-[#e2d3b5] border border-[#b59f7e] font-mono text-[10px] font-bold text-[#3d291a]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )
