@@ -99,7 +99,7 @@ export default function ProjectsSection({ currentBiome, onCycleBiome }) {
                             <img
                               src={project.image}
                               alt={`${project.title} preview`}
-                              className="w-full h-auto aspect-video object-cover transition-transform duration-500 group-hover:scale-105 [image-rendering:pixelated]"
+                              className="w-full h-auto aspect-video object-cover object-top transition-transform duration-500 group-hover:scale-105"
                               loading="lazy"
                             />
                           </div>
