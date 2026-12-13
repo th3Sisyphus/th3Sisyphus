@@ -11,9 +11,10 @@ export function ProjectCard({ project, index }) {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        width: "100%",
-        height: "100%",
-        padding: "18px 20px 18px 22px",
+        width: "414px",
+        height: "152px",
+        boxSizing: "border-box",
+        padding: "15px 18px 15px 20px",
         background: "transparent",
         fontFamily: "Inter",
       }}

@@ -48,9 +48,10 @@ export function ContactPill({ contact }) {
         alignItems: "center",
         justifyContent: "center",
         gap: "9px",
-        width: "100%",
-        height: "100%",
-        padding: "0 16px",
+        width: "156px",
+        height: "42px",
+        boxSizing: "border-box",
+        padding: "0 14px",
         background: "transparent",
         fontFamily: "Inter",
       }}

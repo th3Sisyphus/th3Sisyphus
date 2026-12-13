@@ -8,9 +8,10 @@ export function AboutCard({ about }) {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        width: "100%",
-        height: "100%",
-        padding: "28px 32px",
+        width: "540px",
+        height: "244px",
+        boxSizing: "border-box",
+        padding: "26px 30px",
         background: "transparent",
         fontFamily: "Inter",
       }}
