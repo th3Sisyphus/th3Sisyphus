@@ -1,53 +1,56 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/app/**/*.{js,jsx,mdx}",
+    "./src/components/**/*.{js,jsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
         obsidian: {
-          DEFAULT: "#0a0a0c",
-          card: "#121218",
-          border: "#23232f",
-          muted: "#181822",
+          DEFAULT: "#07070b",
+          card: "#101018",
+          border: "#222230",
+          muted: "#161622",
         },
-        paper: {
+        abyss: {
+          DEFAULT: "#101018",
+          deep: "#07070b",
+          elevated: "#151521",
+        },
+        bone: {
           DEFAULT: "#f4f1ea",
           muted: "#c8c4b9",
-          dark: "#a39f94",
+          ash: "#9a968c",
         },
         crimson: {
           DEFAULT: "#e62429",
-          hover: "#ff3338",
-          dark: "#b81418",
+          reiatsu: "#ff2e4c",
+          dark: "#9e1118",
         },
-        gold: {
-          DEFAULT: "#f59e0b",
-          light: "#fbbf24",
+        amber: {
+          relic: "#f59e0b",
+          glow: "#fbbf24",
           dark: "#b45309",
         },
-        neon: {
-          cyan: "#00e5ff",
-          green: "#22c55e",
-          purple: "#a855f7",
-        }
+        spiritual: {
+          cyan: "#22d3ee",
+          ice: "#67e8f9",
+          indigo: "#312e81",
+        },
       },
       fontFamily: {
-        sans: ["Manrope", "sans-serif"],
-        pixel: ["Silkscreen", "monospace"],
-        comic: ["'Bebas Neue'", "Impact", "sans-serif"],
-        mono: ["'Fira Code'", "monospace"],
+        display: ["var(--font-display)", "Impact", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "monospace"],
+        pixel: ["var(--font-pixel)", "monospace"],
       },
       boxShadow: {
-        'comic': '5px 5px 0px #e62429',
-        'comic-paper': '5px 5px 0px #f4f1ea',
-        'comic-gold': '5px 5px 0px #f59e0b',
-        'comic-sm': '3px 3px 0px #e62429',
-        'comic-lg': '8px 8px 0px #e62429',
-      }
+        'relic': '0 0 40px -10px rgba(230, 36, 41, 0.25)',
+        'relic-amber': '0 0 40px -10px rgba(245, 158, 11, 0.22)',
+        'relic-cyan': '0 0 40px -10px rgba(34, 211, 238, 0.22)',
+      },
     },
   },
   plugins: [],
-}
+};

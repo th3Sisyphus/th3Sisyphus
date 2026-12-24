@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --obsidian: #07070b;
+    --abyss: #101018;
+    --bone: #f4f1ea;
+    --ash: #9a968c;
+    --crimson: #e62429;
+    --reiatsu: #ff2e4c;
+    --amber: #f59e0b;
+    --cyan: #22d3ee;
+
+    --font-display: 'Oswald', Impact, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-pixel: 'Silkscreen', 'JetBrains Mono', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    background-color: var(--obsidian);
+    color: var(--bone);
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--obsidian);
+    color: var(--bone);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Hide native cursor on fine-pointer desktop when custom PixelCursor is active */
+  @media (pointer: fine) {
+    html, body, a, button, [role="button"], input, textarea, select {
+      cursor: none !important;
+    }
+  }
+
+  /* Slim dark-shonen scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--obsidian);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(230, 36, 41, 0.55);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--amber);
+  }
+}
+
+@layer utilities {
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  /* Irregular soft peripheral vignette inspired by Lost Empires */
+  .realm-vignette {
+    background:
+      radial-gradient(ellipse 72% 68% at 50% 48%, transparent 38%, rgba(7, 7, 11, 0.55) 72%, rgba(7, 7, 11, 0.94) 100%),
+      radial-gradient(circle at 86% 12%, rgba(245, 158, 11, 0.14), transparent 36%),
+      radial-gradient(circle at 14% 85%, rgba(230, 36, 41, 0.10), transparent 40%);
+  }
+
+  .realm-light-leak {
+    background: radial-gradient(
+      ellipse 45% 40% at 92% 6%,
+      rgba(245, 158, 11, 0.22) 0%,
+      rgba(230, 36, 41, 0.08) 42%,
+      transparent 74%
+    );
+  }
+
+  .realm-container-shadow {
+    box-shadow:
+      0 30px 90px -20px rgba(0, 0, 0, 0.85),
+      inset 0 0 0 1px rgba(244, 241, 234, 0.09);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,24 +1,36 @@
 // src/data/portfolioData.js
-// Tanpa level bar / persentase / tier kemahiran untuk skill apa pun.
+// 100% English portfolio data for DARREN'S REALM (TH3SISYPHUS).
+// Strict constraint: NO skill level bars, percentages, or mastery tiers for any technology.
 
 export const playerProfile = {
   name: "Yehezkiel Darren Putra Wardoyo",
   handle: "th3Sisyphus",
+  brand: "TH3SISYPHUS",
+  realmTitle: "DARREN'S REALM",
   title: "durenzz",
   role: "Junior AI Engineer (Game AI) & Full-Stack Developer",
+  tagline: "Wander through worlds of code, craft & AI.",
   bioShort:
-    "Manusia biasa yang sedang belajar menjadi lebih profesional di bidang yang ditekuni. Seorang pribadi yang mampu bekerja dengan baik secara berkelompok, menyukai eksplorasi kecerdasan buatan di dalam video game, arsitektur web, musik, dan seduhan kopi manual.",
+    "An ordinary developer steadily striving to grow sharper in the craft. Collaborative in teams and deeply curious about artificial intelligence in video games, resilient web architecture, music, and manual pour-over coffee.",
   location: "Sleman, Yogyakarta / Indonesia",
+  researchFocus: {
+    title:
+      "Development of a Context-Aware Behaviour Tree Based on Blackboard for Companion NPC Decision-Making",
+    image: "/assets/research-indo-nlp.jpg",
+    summary:
+      "Undergraduate thesis exploring adaptive companion NPC decision architectures by coupling Blackboard shared memory with context-aware Behaviour Trees.",
+  },
   hobbies: [
-    "Main Game",
-    "Main Piano",
-    "Main Gitar",
-    "Mendengarkan Musik",
-    "Home Brewer",
+    "Gaming",
+    "Piano",
+    "Guitar",
+    "Listening to Music",
+    "Home Brewing",
   ],
   currentStatus: {
-    updatedAt: "10 Desember 2026",
-    currentObsession: "Bermain Growtopia & ngulik semua metode seduh V60",
+    updatedAt: "December 10, 2026",
+    currentObsession:
+      "Developing a Blackboard-based Behaviour Tree thesis, investing in Growtopia, and dialing in every V60 pour-over method",
   },
   socials: {
     github: "https://github.com/th3Sisyphus",
@@ -28,62 +40,106 @@ export const playerProfile = {
   },
 };
 
+export const heroFrames = [
+  {
+    id: "game-ai",
+    label: "Game AI",
+    subtitle: "Behaviour Trees & Simulation",
+    image: "/assets/realm/frame-game-ai.jpg",
+    position: "top-left",
+  },
+  {
+    id: "fullstack",
+    label: "Full-Stack Web",
+    subtitle: "Systems & Data Architecture",
+    image: "/assets/realm/frame-fullstack.jpg",
+    position: "bottom-left",
+  },
+  {
+    id: "coffee-music",
+    label: "Coffee & Music",
+    subtitle: "V60, Piano & Midnight Brews",
+    image: "/assets/realm/frame-coffee-music.jpg",
+    position: "top-right",
+  },
+  {
+    id: "anime-realm",
+    label: "Anime Realm",
+    subtitle: "Soul Society & Archive",
+    image: "/assets/realm/frame-anime-realm.jpg",
+    position: "bottom-right",
+  },
+];
+
+export const crystalsData = [
+  {
+    id: "ai-game",
+    index: "01",
+    title: "AI & Game Dev",
+    subtitle: "Autonomous Logic & Interactive Worlds",
+    accent: "#22d3ee",
+    secondary: "#e62429",
+    image: "/assets/realm/crystal-ai-world.jpg",
+    description:
+      "Experiments in adaptive game AI, blackboard-driven companion NPCs, real-time survival mechanics, and conversational NLP storytelling.",
+    projectIds: [1, 3],
+  },
+  {
+    id: "systems",
+    index: "02",
+    title: "Full-Stack Systems",
+    subtitle: "Resilient Backends & Structured Data",
+    accent: "#f59e0b",
+    secondary: "#22d3ee",
+    image: "/assets/realm/crystal-systems-world.jpg",
+    description:
+      "Production-oriented web platforms, automated document ingestion pipelines, relational database modeling, and internal content portals.",
+    projectIds: [4, 2, 5],
+  },
+  {
+    id: "personal",
+    index: "03",
+    title: "Personal Realm",
+    subtitle: "Coffee, Music, Field Notes & Anime",
+    accent: "#ff2e4c",
+    secondary: "#f59e0b",
+    image: "/assets/realm/crystal-personal-world.jpg",
+    description:
+      "A quieter sanctuary beyond the terminal: V60 pour-over logs, late-night Spotify tapes, piano and guitar sessions, and favorite anime archives.",
+    projectIds: [],
+  },
+];
+
 export const projectCategories = ["All", "AI & Game Dev", "Web & Systems"];
 
 export const projectsData = [
   {
     id: 1,
+    slug: "wave-of-zombies",
+    code: "01 / 05",
     title: "Wave of Zombies",
     category: "AI & Game Dev",
     subtitle: "2D Top-Down Survival Shooter",
     description:
-      "Game survival shooter 2D yang dibangun dari nol. Mengimplementasikan sistem wave spawner dinamis, pathfinding musuh, manajemen state senjata, dan optimasi performa objek.",
+      "A 2D survival shooter built from scratch. Implements a dynamic wave spawner, enemy pathfinding, weapon state management, and object performance optimization.",
     image: "/assets/project-wave-of-zombies.png",
+    pixelImage: "/assets/realm/project-wave-of-zombies-px.jpg",
+    sculptType: "turret",
     tech: ["Python", "Pygame", "Game Loop", "AI Pathfinding"],
     link: "https://github.com/th3Sisyphus/hz-grafga-projek",
   },
   {
-    id: 2,
-    title: "Kameka",
-    category: "Web & Systems",
-    subtitle: "Full-Stack Web Platform",
-    description:
-      "Pengembangan aplikasi web modern dengan arsitektur database relasional yang terstruktur, antarmuka responsif, dan manajemen alur data backend yang rapi.",
-    image: "/assets/project-kameka.jpg",
-    tech: ["PHP", "Laravel", "JavaScript", "MariaDB", "Tailwind CSS"],
-    link: "https://github.com/th3Sisyphus/katalog-kafe-laravel-6",
-  },
-  {
-    id: 3,
-    title: "Celoteh",
-    category: "AI & Game Dev",
-    subtitle: "Aplikasi Pembelajaran Bahasa Indonesia (NLP)",
-    description:
-      "Aplikasi pembelajaran bahasa Indonesia berbasis cerita rakyat untuk anak melalui cerita tanya jawab antara anak dan narator. Berisi 3 menu (cerita rakyat, flashcard hewan, flashcard buah) yang membuat latihan bahasa Indonesia terasa seperti bercakap dengan narator, bukan mengerjakan ujian.",
-    image: "/assets/project-celoteh.jpg",
-    tech: [
-      "Python",
-      "Streamlit",
-      "scikit-learn",
-      "NumPy",
-      "Piper",
-      "gTTS",
-      "edge-TTS",
-      "pyttsx3",
-      "SpeechRecognition",
-      "uv",
-      "Docker",
-    ],
-    link: "https://github.com/th3Sisyphus/uas-nlp",
-  },
-  {
     id: 4,
+    slug: "cbam",
+    code: "02 / 05",
     title: "CBAM",
     category: "Web & Systems",
-    subtitle: "Pemantau Emisi Tertanam Karbon (Magang V-TEKI)",
+    subtitle: "Embedded Carbon Emission Monitor (V-TEKI Internship)",
     description:
-      "Aplikasi web untuk menghitung emisi tertanam spesifik (SEE) per ton produk dari 10 kategori dokumen operasional perusahaan (tagihan PLN, faktur BBM, rekap pupuk, manifest limbah, dan lainnya). Dokumen dibaca otomatis, diperiksa oleh perusahaan, lalu disetujui oleh admin peninjau sebelum periode dikunci dan laporan final diterbitkan.",
+      "A web application that calculates Specific Embedded Emissions (SEE) per ton of product from 10 operational document categories (electricity bills, fuel invoices, fertilizer logs, waste manifests, and more). Documents are parsed automatically, reviewed by the company, and approved by reviewers before locking the period and publishing the final report.",
     image: "/assets/project-cbam.jpg",
+    pixelImage: "/assets/realm/project-cbam-px.jpg",
+    sculptType: "reactor",
     tech: [
       "Python 3.11+",
       "FastAPI",
@@ -101,13 +157,59 @@ export const projectsData = [
     link: "https://github.com/Thomasw278/V-TEKI-Intern",
   },
   {
+    id: 3,
+    slug: "celoteh",
+    code: "03 / 05",
+    title: "Celoteh",
+    category: "AI & Game Dev",
+    subtitle: "Indonesian Language Learning App (NLP)",
+    description:
+      "A folklore-based Indonesian language learning app for children featuring interactive Q&A storytelling between the child and a narrator. Includes 3 modes (folklore stories, animal flashcards, and fruit flashcards) designed to feel like a natural conversation rather than a test.",
+    image: "/assets/project-celoteh.jpg",
+    pixelImage: "/assets/realm/project-celoteh-px.jpg",
+    sculptType: "tome",
+    tech: [
+      "Python",
+      "Streamlit",
+      "scikit-learn",
+      "NumPy",
+      "Piper",
+      "gTTS",
+      "edge-TTS",
+      "pyttsx3",
+      "SpeechRecognition",
+      "uv",
+      "Docker",
+    ],
+    link: "https://github.com/th3Sisyphus/uas-nlp",
+  },
+  {
+    id: 2,
+    slug: "kameka",
+    code: "04 / 05",
+    title: "Kameka",
+    category: "Web & Systems",
+    subtitle: "Full-Stack Web Platform",
+    description:
+      "A modern web application built around a structured relational database architecture, responsive interface, and clean backend data workflow management.",
+    image: "/assets/project-kameka.jpg",
+    pixelImage: "/assets/realm/project-kameka-px.jpg",
+    sculptType: "cube",
+    tech: ["PHP", "Laravel", "JavaScript", "MariaDB", "Tailwind CSS"],
+    link: "https://github.com/th3Sisyphus/katalog-kafe-laravel-6",
+  },
+  {
     id: 5,
+    slug: "cms-knowledgehub",
+    code: "05 / 05",
     title: "CMS KnowledgeHub",
     category: "Web & Systems",
-    subtitle: "Portal Informasi Internal (Manajemen Konten Web)",
+    subtitle: "Internal Information Portal (Web Content Management)",
     description:
-      "Aplikasi portal informasi internal yang mengelola dan menyajikan berbagai konten sehari-hari pada sebuah instansi.",
+      "An internal information portal designed to organize, manage, and present day-to-day operational content across an organization.",
     image: "/assets/project-knowledgehub.png",
+    pixelImage: "/assets/realm/project-knowledgehub-px.jpg",
+    sculptType: "monolith",
     tech: ["Drupal", "MariaDB", "Docker"],
     link: "https://github.com/th3Sisyphus/knowledgehub",
   },
@@ -116,21 +218,21 @@ export const projectsData = [
 export const questsData = [
   {
     id: "quest-intern",
-    period: "Magang · 6 Bulan",
+    period: "Internship · 6 Months",
     title: "Software Developer Intern",
     organization: "V-TEKI",
     description:
-      "Proyek magang selama 6 bulan membuat aplikasi web pemantau Emisi Tertanam Karbon (CBAM) untuk menghitung emisi tertanam spesifik (SEE) per ton produk dari dokumen operasional perusahaan hingga penerbitan laporan final.",
+      "Built a Carbon Border Adjustment Mechanism (CBAM) web monitor over a 6-month internship to compute Specific Embedded Emissions (SEE) per ton of product from operational documents through automated extraction and final report publication.",
     type: "Internship",
     tags: ["CBAM", "FastAPI", "Next.js", "MySQL", "OCR"],
   },
   {
     id: "quest-2",
-    period: "Masa Kuliah",
+    period: "University Years",
     title: "Informatics Engineering Excavation",
-    organization: "Universitas Kristen Duta Wacana (UKDW)",
+    organization: "Duta Wacana Christian University (UKDW)",
     description:
-      "Mendalami rekayasa perangkat lunak, kecerdasan buatan terapan, struktur data, dan pengembangan sistem web full-stack maupun game.",
+      "Focused on software engineering fundamentals, applied artificial intelligence, data structures, and both full-stack web and game system development.",
     type: "Guild History",
     tags: ["Software Engineering", "Applied AI", "Full-Stack"],
   },
@@ -140,9 +242,9 @@ export const questsData = [
     title: "Home Brewer & Musician Journey",
     organization: "Personal Life",
     description:
-      "Mengulik variabel seduhan kopi V60 (rasio, suhu, grind size), bermain piano dan gitar, serta menjaga kewarasan lewat musik dan game.",
+      "Dialing in V60 pour-over variables (ratio, temperature, grind size), practicing piano and guitar, and staying grounded through music and games.",
     type: "Side Quest",
-    tags: ["V60", "Piano", "Gitar"],
+    tags: ["V60", "Piano", "Guitar"],
   },
   {
     id: "quest-4",
@@ -150,7 +252,7 @@ export const questsData = [
     title: "ANIMIT Project Lead",
     organization: "Academic Software Architecture Group",
     description:
-      "Memimpin arsitektur rekayasa untuk aplikasi streaming konten desktop: menyusun data flow diagram, skema database yang konsisten, serta parameter validasi anti-cheat.",
+      "Led software architecture for a desktop content streaming application: authored data flow diagrams, enforced consistent database schemas, and defined anti-cheat validation parameters.",
     type: "Guild History",
     tags: ["System Architecture", "Anti-Cheat Validation", "Data Flow Diagrams"],
   },
@@ -165,20 +267,32 @@ export const fieldNoteCategories = [
 
 export const fieldNotesData = [
   {
+    id: "note-1",
+    title: "Context-Aware Behaviour Trees via Blackboard",
+    date: "2026-12-01",
+    category: "Game AI & Tech",
+    status: "In Progress",
+    summary:
+      "Field notes on my undergraduate thesis: decoupling companion NPC perception from decision nodes through a shared Blackboard memory.",
+    content: `This research note tracks the design of my undergraduate thesis: "Development of a Context-Aware Behaviour Tree Based on Blackboard for Companion NPC Decision-Making."
+
+Instead of hardcoding brittle transitions between combat, exploration, and player-assist states, a shared Blackboard stores live world facts—player health, threat proximity, cover availability, and recent events—so the Behaviour Tree can evaluate context cleanly every tick.`,
+  },
+  {
     id: "note-2",
-    title: "Catatan Seduh V60: Mencari Sweet Spot",
+    title: "V60 Pour-Over Log: Hunting the Sweet Spot",
     date: "2026-11-01",
     category: "Coffee & Music",
     status: "Seedling",
     summary:
-      "Log eksperimen rasio air, suhu, dan teknik pouring untuk mengeluarkan karakter terbaik dari biji kopi.",
-    content: `Catatan ini masih berupa draf. Resep lengkap akan ditulis setelah eksperimen selesai.
+      "An experiment log tracking brew ratio, water temperature, grind size, and pouring cadence to bring out the best character in single-origin beans.",
+    content: `This note is still a working draft. The full recipe matrix will be published once the dialing-in experiments are complete.
 
-Variabel yang sedang diulik: rasio kopi dan air, suhu air, ukuran gilingan, serta teknik tuang. Satu variabel diubah per seduhan, supaya perbedaan rasa bisa ditelusuri penyebabnya.`,
+Variables currently under test: coffee-to-water ratio, brewing temperature, grind size, and pour pattern. Only one variable changes per brew so every shift in cup sweetness or acidity can be traced cleanly to its cause.`,
   },
 ];
 
-// TANPA LEVEL BAR - hanya nama, kategori, dan deskripsi fungsi
+// NO LEVEL BARS / PERCENTAGES / MASTERY TIERS — equal artifact badges only
 export const inventoryData = {
   techArsenal: [
     {
@@ -186,68 +300,68 @@ export const inventoryData = {
       name: "HTML + CSS + JS",
       tag: "Language",
       category: "Core Web",
-      desc: "Fondasi antarmuka web interaktif dan styling kustom.",
+      desc: "Foundation for interactive web interfaces and precision styling.",
     },
     {
       id: "tech-2",
       name: "Node.js",
-      tag: "Language",
+      tag: "Runtime",
       category: "Runtime & Backend",
-      desc: "Eksekusi JavaScript sisi server dan tooling modern.",
+      desc: "Server-side JavaScript execution and modern developer tooling.",
     },
     {
       id: "tech-3",
       name: "PHP & Laravel",
       tag: "Framework",
       category: "Full-Stack Framework",
-      desc: "Pengembangan aplikasi web skala penuh yang kokoh dan terstruktur.",
+      desc: "Structured full-stack web application development.",
     },
     {
       id: "tech-4",
       name: "Python",
       tag: "Language",
       category: "AI & Scripting",
-      desc: "Bahasa utama untuk eksperimen Game AI, logika algoritma, dan prototipe.",
+      desc: "Primary language for Game AI experiments, algorithms, and prototypes.",
     },
     {
       id: "tech-5",
       name: "MariaDB",
       tag: "Database",
       category: "Relational DB",
-      desc: "Manajemen basis data relasional untuk aplikasi produksi.",
+      desc: "Relational database management for production workloads.",
     },
     {
       id: "tech-6",
       name: "PostgreSQL",
       tag: "Database",
       category: "Relational DB",
-      desc: "Sistem database tingkat lanjut dengan integritas data tinggi.",
+      desc: "Advanced relational database system with strong data integrity.",
     },
   ],
   personalGear: [
     {
       id: "gear-1",
-      name: "Lenovo Ideapad Gaming 3 15 series",
+      name: "Lenovo Ideapad Gaming 3 15 Series",
       category: "Workstation",
-      desc: "Mesin utama untuk ngoding, eksperimen AI, dan render.",
+      desc: "Main rig for coding, AI experiments, and 3D rendering.",
     },
     {
       id: "gear-2",
       name: "V60 Dripper + Grinder + Kettle",
       category: "Coffee Rig",
-      desc: "Senjata utama home brewer setiap pagi dan malam.",
+      desc: "Daily home brewer toolkit for morning and late-night sessions.",
     },
     {
       id: "gear-3",
-      name: "Piano & Gitar",
+      name: "Piano & Guitar",
       category: "Instruments",
-      desc: "Pelarian terbaik saat butuh jeda dari layar monitor.",
+      desc: "Best escape when taking a break from the monitor.",
     },
     {
       id: "gear-4",
       name: "Nakamichi TW018ENC",
       category: "Audio",
-      desc: "Teman setia mendengarkan musik sambil menyusun kode.",
+      desc: "Everyday listening companion while writing code.",
     },
   ],
   tavernLogs: [
@@ -255,19 +369,19 @@ export const inventoryData = {
       id: "log-1",
       name: "Growtopia",
       category: "Game",
-      desc: "Aktif trading dan investasi item di dalam ekonomi game.",
+      desc: "Active in trading and long-term item investment within the player economy.",
     },
     {
       id: "log-2",
-      name: "Eksplorasi Metode V60",
+      name: "V60 Pour-Over Exploration",
       category: "Coffee",
-      desc: "Mencoba berbagai biji single origin dan variasi teknik tuangan.",
+      desc: "Testing single-origin beans and dialing in pouring techniques.",
     },
     {
       id: "log-3",
-      name: "Sesi Piano & Gitar",
+      name: "Piano & Guitar Sessions",
       category: "Music",
-      desc: "Latihan lagu favorit di sela-sela ngoding dan aktivitas harian.",
+      desc: "Practicing favorite melodies between coding blocks.",
     },
   ],
 };
@@ -297,33 +411,33 @@ export const animeData = {
     image: "/assets/anime-quote-aizen.jpg",
   },
   tabs: [
-    { id: "favorites", label: "Favorit", railLabel: "MOST FAVORITE", stageTitle: "All-Time Favorites" },
+    { id: "favorites", label: "Favorites", railLabel: "MOST FAVORITE", stageTitle: "All-Time Favorites" },
     { id: "completed", label: "Finished", railLabel: "FINISHED LOG", stageTitle: "Finished Archive" },
     { id: "ongoing", label: "Ongoing", railLabel: "NOW WATCHING", stageTitle: "Currently Ongoing" },
     { id: "characters", label: "Characters", railLabel: "FAV CHARACTER", stageTitle: "Favorite Character" },
   ],
   items: {
     favorites: [
-      { id: "fav-naruto", title: "Naruto", tag: "Favorite", subtitle: "Action · Ninja", note: "Salah satu serial shonen favorit sepanjang masa.", image: null },
-      { id: "fav-bleach", title: "Bleach", tag: "Favorite", subtitle: "Action · Soul Society", note: "Gaya visual, arc Soul Society, dan karakter ikonik.", image: null },
-      { id: "fav-hxh", title: "Hunter x Hunter", tag: "Favorite", subtitle: "Adventure · Nen System", note: "Sistem kekuatan Nen dan alur cerita yang tajam.", image: null },
+      { id: "fav-naruto", title: "Naruto", tag: "Favorite", subtitle: "Action · Ninja", note: "One of my all-time favorite shonen series.", image: null },
+      { id: "fav-bleach", title: "Bleach", tag: "Favorite", subtitle: "Action · Soul Society", note: "Unmatched visual style, the Soul Society arc, and iconic characters.", image: null },
+      { id: "fav-hxh", title: "Hunter x Hunter", tag: "Favorite", subtitle: "Adventure · Nen System", note: "Razor-sharp storytelling and the brilliant Nen power system.", image: null },
     ],
     completed: [
-      { id: "done-sakamoto", title: "Sakamoto Days", tag: "Finished", subtitle: "Action · Comedy", note: "Sudah selesai ditonton.", image: null },
-      { id: "done-bleach", title: "Bleach", tag: "Finished", subtitle: "Action · Supernatural", note: "Sudah selesai ditonton.", image: null },
-      { id: "done-naruto", title: "Naruto", tag: "Finished", subtitle: "Action · Ninja", note: "Sudah selesai ditonton.", image: null },
-      { id: "done-hxh", title: "Hunter x Hunter", tag: "Finished", subtitle: "Adventure · Fantasy", note: "Sudah selesai ditonton.", image: null },
-      { id: "done-mashle", title: "Mashle", tag: "Finished", subtitle: "Action · Comedy", note: "Sudah selesai ditonton.", image: null },
-      { id: "done-mha", title: "My Hero Academia", tag: "Finished", subtitle: "Action · Superhero", note: "Sudah selesai ditonton.", image: null },
-      { id: "done-jjk", title: "Jujutsu Kaisen", tag: "Finished", subtitle: "Action · Dark Fantasy", note: "Sudah selesai ditonton.", image: null },
+      { id: "done-sakamoto", title: "Sakamoto Days", tag: "Finished", subtitle: "Action · Comedy", note: "Completed.", image: null },
+      { id: "done-bleach", title: "Bleach", tag: "Finished", subtitle: "Action · Supernatural", note: "Completed.", image: null },
+      { id: "done-naruto", title: "Naruto", tag: "Finished", subtitle: "Action · Ninja", note: "Completed.", image: null },
+      { id: "done-hxh", title: "Hunter x Hunter", tag: "Finished", subtitle: "Adventure · Fantasy", note: "Completed.", image: null },
+      { id: "done-mashle", title: "Mashle", tag: "Finished", subtitle: "Action · Comedy", note: "Completed.", image: null },
+      { id: "done-mha", title: "My Hero Academia", tag: "Finished", subtitle: "Action · Superhero", note: "Completed.", image: null },
+      { id: "done-jjk", title: "Jujutsu Kaisen", tag: "Finished", subtitle: "Action · Dark Fantasy", note: "Completed.", image: null },
     ],
     ongoing: [
-      { id: "on-7ds", title: "7 Deadly Sins", tag: "Ongoing", subtitle: "Action · Fantasy", note: "Sedang diikuti.", image: null },
-      { id: "on-sbr", title: "Steel Ball Run", tag: "Ongoing", subtitle: "JoJo Part 7 · Action", note: "Sedang diikuti.", image: null },
-      { id: "on-bc", title: "Black Clover", tag: "Ongoing", subtitle: "Action · Magic", note: "Sedang diikuti.", image: null },
+      { id: "on-7ds", title: "The Seven Deadly Sins", tag: "Ongoing", subtitle: "Action · Fantasy", note: "Currently watching.", image: null },
+      { id: "on-sbr", title: "Steel Ball Run", tag: "Ongoing", subtitle: "JoJo Part 7 · Action", note: "Currently reading / following.", image: null },
+      { id: "on-bc", title: "Black Clover", tag: "Ongoing", subtitle: "Action · Magic", note: "Currently watching.", image: null },
     ],
     characters: [
-      { id: "char-hisoka", title: "Hisoka Morrow", tag: "Character", subtitle: "Hunter x Hunter", note: "Karakter favorit dari serial Hunter x Hunter.", image: null },
+      { id: "char-hisoka", title: "Hisoka Morrow", tag: "Character", subtitle: "Hunter x Hunter", note: "Favorite character from the Hunter x Hunter universe.", image: null },
     ],
   },
 };
@@ -359,9 +473,11 @@ export const channelsData = [
   },
 ];
 
-// Agregat kompatibilitas untuk import lama `portfolioData`
+// Compatibility aggregate
 export const portfolioData = {
   profile: playerProfile,
+  heroFrames,
+  crystals: crystalsData,
   projects: projectsData,
   quests: questsData,
   notes: fieldNotesData,
