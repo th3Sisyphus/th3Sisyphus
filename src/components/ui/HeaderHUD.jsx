@@ -29,16 +29,21 @@ export default function HeaderHUD({
         loaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-3'
       }`}
     >
-      {/* Top-Left Brand Wordmark */}
+      {/* Top-Left Brand Logo + Wordmark */}
       <button
         type="button"
         onClick={() => {
           audioEngine.playHover(540, 0.04);
           onGoHome();
         }}
-        className="pointer-events-auto font-mono text-[11px] sm:text-xs tracking-[0.44em] uppercase text-bone/90 hover:text-amber-relic transition-colors"
+        className="pointer-events-auto flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.44em] uppercase text-bone/90 hover:text-amber-relic transition-colors group"
       >
-        {playerProfile.brand}
+        <img
+          src="/icon.svg"
+          alt="TH3SISYPHUS logo"
+          className="w-6 h-6 sm:w-7 sm:h-7 pixelated transition-transform duration-300 group-hover:scale-110"
+        />
+        <span>{playerProfile.brand}</span>
       </button>
 
       {/* Center subtle stage index */}

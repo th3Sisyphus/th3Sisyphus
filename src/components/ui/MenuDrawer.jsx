@@ -28,8 +28,9 @@ export default function MenuDrawer({
     <div className="fixed inset-0 z-50 bg-obsidian/96 backdrop-blur-lg flex flex-col justify-between px-6 sm:px-14 py-8 overflow-y-auto">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-bone/15 pb-5">
-        <span className="font-mono text-xs tracking-[0.42em] uppercase text-bone/90">
-          {playerProfile.brand}
+        <span className="flex items-center gap-3 font-mono text-xs tracking-[0.42em] uppercase text-bone/90">
+          <img src="/icon.svg" alt="TH3SISYPHUS logo" className="w-6 h-6 pixelated" />
+          <span>{playerProfile.brand}</span>
         </span>
         <button
           type="button"
